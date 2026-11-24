@@ -1,0 +1,3599 @@
+{
+  "experiment": "first_divergence_actor_attribution_audit",
+  "dataset": "data/experiments/exp_001/heuristic_decisive_games.jsonl",
+  "dataset_sha256": "d9e027c3e4537146dcfa7368baee0ccc01be4fbc067bff01f36fc50f859437b9",
+  "integrity": {
+    "games": 50,
+    "records": 3780,
+    "conflicting_states": 52,
+    "conflict_occurrences": 1987,
+    "cross_outcome_pairs": 19516,
+    "verified_state_transitions": 3780,
+    "reconstructed_actions": 3780,
+    "all_reconstructed_actions_legal": true,
+    "all_transitions_match_next_state": true,
+    "all_terminal_winners_verified": true,
+    "all_first_divergence_states_match_after_common_prefix": true,
+    "all_pairs_have_a_first_divergence": true,
+    "ambiguous_or_unmatched_transitions": 0
+  },
+  "method": {
+    "pairing": "all positive/negative occurrence pairs within each exact encoded root state",
+    "first_divergence": "first action index at which the two reconstructed suffixes differ",
+    "actor": "side to move in the identical divergence state, relative to the repeated root state's side to move",
+    "positive_action": "action observed in the occurrence whose terminal target is +1",
+    "negative_action": "action observed in the occurrence whose terminal target is -1",
+    "tactical_context": "recomputed with the existing engine-backed label_position classifier at the common divergence state",
+    "action_source": "uniquely reconstructed from legal state transitions; not a stored policy label",
+    "read_only": true
+  },
+  "first_divergence_actor_summary": {
+    "root_player": 9967,
+    "opponent": 9549,
+    "root_player_pct": 51.07091617134659,
+    "opponent_pct": 48.92908382865341
+  },
+  "common_prefix_actions": {
+    "mean": 17.145265423242467,
+    "median": 15.0,
+    "p10": 3.0,
+    "p25": 7.0,
+    "p75": 24.0,
+    "p90": 35.0,
+    "histogram": {
+      "0": 616,
+      "1": 616,
+      "2": 616,
+      "3": 616,
+      "4": 616,
+      "5": 616,
+      "6": 616,
+      "7": 616,
+      "8": 616,
+      "9": 616,
+      "10": 616,
+      "11": 616,
+      "12": 616,
+      "13": 616,
+      "14": 616,
+      "15": 616,
+      "16": 594,
+      "17": 567,
+      "18": 567,
+      "19": 567,
+      "20": 567,
+      "21": 521,
+      "22": 520,
+      "23": 468,
+      "24": 450,
+      "25": 300,
+      "26": 300,
+      "27": 300,
+      "28": 300,
+      "29": 252,
+      "30": 252,
+      "31": 252,
+      "32": 252,
+      "33": 252,
+      "34": 252,
+      "35": 252,
+      "36": 252,
+      "37": 252,
+      "38": 147,
+      "39": 147,
+      "40": 133,
+      "41": 133,
+      "42": 133,
+      "43": 133,
+      "44": 133,
+      "45": 114,
+      "46": 76,
+      "47": 57,
+      "48": 57,
+      "49": 54,
+      "50": 54
+    },
+    "by_actor": {
+      "opponent": {
+        "count": 9549,
+        "mean": 17.392501832652634,
+        "median": 15,
+        "p10": 3.0,
+        "p90": 35.0
+      },
+      "root_player": {
+        "count": 9967,
+        "mean": 16.908397712451087,
+        "median": 16,
+        "p10": 2.0,
+        "p90": 34.0
+      }
+    }
+  },
+  "actor_and_action_kind_pairs": [
+    {
+      "actor_role": "opponent",
+      "positive_action_kind": "move",
+      "negative_action_kind": "move",
+      "count": 6984
+    },
+    {
+      "actor_role": "opponent",
+      "positive_action_kind": "move",
+      "negative_action_kind": "wall",
+      "count": 2282
+    },
+    {
+      "actor_role": "opponent",
+      "positive_action_kind": "wall",
+      "negative_action_kind": "move",
+      "count": 283
+    },
+    {
+      "actor_role": "root_player",
+      "positive_action_kind": "move",
+      "negative_action_kind": "move",
+      "count": 7299
+    },
+    {
+      "actor_role": "root_player",
+      "positive_action_kind": "move",
+      "negative_action_kind": "wall",
+      "count": 306
+    },
+    {
+      "actor_role": "root_player",
+      "positive_action_kind": "wall",
+      "negative_action_kind": "move",
+      "count": 2362
+    }
+  ],
+  "tactical_context_by_actor": [
+    {
+      "actor_role": "opponent",
+      "cohort": "no_threat",
+      "forced_loss": false,
+      "count": 9269
+    },
+    {
+      "actor_role": "opponent",
+      "cohort": "threat_with_defense",
+      "forced_loss": false,
+      "count": 280
+    },
+    {
+      "actor_role": "root_player",
+      "cohort": "no_threat",
+      "forced_loss": false,
+      "count": 9687
+    },
+    {
+      "actor_role": "root_player",
+      "cohort": "threat_with_defense",
+      "forced_loss": false,
+      "count": 280
+    }
+  ],
+  "unique_divergence_states": 15,
+  "per_state": [
+    {
+      "fingerprint": "0b478ceddc5f55b7d0918d5fcc3d3557487a49c1957458165fca38212a68c537",
+      "occurrences": 50,
+      "positive_occurrences": 28,
+      "negative_occurrences": 22,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 198,
+        "root_player": 418
+      },
+      "common_prefix_actions": {
+        "mean": 18.681818181818183,
+        "median": 12.0,
+        "p10": 8.0,
+        "p25": 11.0,
+        "p75": 25.0,
+        "p90": 34.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 80
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 418
+        }
+      ]
+    },
+    {
+      "fingerprint": "14f357603d2490d07791cbb543b4abacf61e1ba741406bb2c1dfb51102e5b70e",
+      "occurrences": 43,
+      "positive_occurrences": 25,
+      "negative_occurrences": 18,
+      "cross_outcome_pairs": 450,
+      "first_divergence_actor_counts": {
+        "opponent": 157,
+        "root_player": 293
+      },
+      "common_prefix_actions": {
+        "mean": 10.753333333333334,
+        "median": 13.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p75": 21.0,
+        "p90": 26.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 236
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 293
+        }
+      ]
+    },
+    {
+      "fingerprint": "1fc619f86b0c573eaa835db86457f25904eca663d60a737a00978476780e41c2",
+      "occurrences": 33,
+      "positive_occurrences": 21,
+      "negative_occurrences": 12,
+      "cross_outcome_pairs": 252,
+      "first_divergence_actor_counts": {
+        "opponent": 157,
+        "root_player": 95
+      },
+      "common_prefix_actions": {
+        "mean": 12.44047619047619,
+        "median": 14.0,
+        "p10": 7.0,
+        "p25": 7.0,
+        "p75": 16.0,
+        "p90": 20.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 95
+        }
+      ]
+    },
+    {
+      "fingerprint": "282770e1a49ab6a6d237eca217b7ec4f3751ccf9d32757cb748332a58208ecf5",
+      "occurrences": 26,
+      "positive_occurrences": 19,
+      "negative_occurrences": 7,
+      "cross_outcome_pairs": 133,
+      "first_divergence_actor_counts": {
+        "opponent": 38,
+        "root_player": 95
+      },
+      "common_prefix_actions": {
+        "mean": 5.097744360902255,
+        "median": 4,
+        "p10": 2.0,
+        "p25": 3,
+        "p75": 8,
+        "p90": 8.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 95
+        }
+      ]
+    },
+    {
+      "fingerprint": "287502e068296df30e309ad7b10a091386802bc727b8a3f5eb84a6ebd8fc0033",
+      "occurrences": 50,
+      "positive_occurrences": 28,
+      "negative_occurrences": 22,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 198,
+        "root_player": 418
+      },
+      "common_prefix_actions": {
+        "mean": 22.681818181818183,
+        "median": 16.0,
+        "p10": 12.0,
+        "p25": 15.0,
+        "p75": 29.0,
+        "p90": 38.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 80
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 418
+        }
+      ]
+    },
+    {
+      "fingerprint": "39144e97b6623843eb850318a8781295503cba586e2594b33c3764779b707d50",
+      "occurrences": 33,
+      "positive_occurrences": 12,
+      "negative_occurrences": 21,
+      "cross_outcome_pairs": 252,
+      "first_divergence_actor_counts": {
+        "opponent": 95,
+        "root_player": 157
+      },
+      "common_prefix_actions": {
+        "mean": 9.44047619047619,
+        "median": 11.0,
+        "p10": 4.0,
+        "p25": 4.0,
+        "p75": 13.0,
+        "p90": 17.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 14
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 95
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "459c2e27e1e10e3b4a88155c3adea8af79e23660df488cae2ee2542a06c0d3ca",
+      "occurrences": 48,
+      "positive_occurrences": 21,
+      "negative_occurrences": 27,
+      "cross_outcome_pairs": 567,
+      "first_divergence_actor_counts": {
+        "opponent": 391,
+        "root_player": 176
+      },
+      "common_prefix_actions": {
+        "mean": 12.989417989417989,
+        "median": 9,
+        "p10": 3.0,
+        "p25": 5.0,
+        "p75": 20.0,
+        "p90": 27.800000000000068
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 288
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 80
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 32
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 391
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 162
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "46aba79ddad75cee9fca89c7cd41217df32bf455d68095b26d259c9f88bc4b5d",
+      "occurrences": 33,
+      "positive_occurrences": 21,
+      "negative_occurrences": 12,
+      "cross_outcome_pairs": 252,
+      "first_divergence_actor_counts": {
+        "opponent": 157,
+        "root_player": 95
+      },
+      "common_prefix_actions": {
+        "mean": 6.440476190476191,
+        "median": 8.0,
+        "p10": 1.0,
+        "p25": 1.0,
+        "p75": 10.0,
+        "p90": 14.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 95
+        }
+      ]
+    },
+    {
+      "fingerprint": "4cc246b7ec36686e266ae138f075c659f2ec9ea142acbb192214dc312a33f7c5",
+      "occurrences": 50,
+      "positive_occurrences": 28,
+      "negative_occurrences": 22,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 198,
+        "root_player": 418
+      },
+      "common_prefix_actions": {
+        "mean": 20.681818181818183,
+        "median": 14.0,
+        "p10": 10.0,
+        "p25": 13.0,
+        "p75": 27.0,
+        "p90": 36.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 80
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 418
+        }
+      ]
+    },
+    {
+      "fingerprint": "569274f7d9df8621fb7ee3c74d2be7b77066c50e68c8a50a41bbd64f4e248a08",
+      "occurrences": 50,
+      "positive_occurrences": 22,
+      "negative_occurrences": 28,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 418,
+        "root_player": 198
+      },
+      "common_prefix_actions": {
+        "mean": 27.681818181818183,
+        "median": 21.0,
+        "p10": 17.0,
+        "p25": 20.0,
+        "p75": 34.0,
+        "p90": 43.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 80
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 418
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "58095a3964984ac98ef2e70f271034afd9664c754df1ac6000db04605b835679",
+      "occurrences": 2,
+      "positive_occurrences": 1,
+      "negative_occurrences": 1,
+      "cross_outcome_pairs": 1,
+      "first_divergence_actor_counts": {
+        "root_player": 1
+      },
+      "common_prefix_actions": {
+        "mean": 0,
+        "median": 0,
+        "p10": 0,
+        "p25": 0,
+        "p75": 0,
+        "p90": 0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 1
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "fingerprint": "599d9ec08e57b184d699c458e57e95a8fc7664b8058981dbfa6ec72f182370fc",
+      "occurrences": 44,
+      "positive_occurrences": 18,
+      "negative_occurrences": 26,
+      "cross_outcome_pairs": 468,
+      "first_divergence_actor_counts": {
+        "opponent": 293,
+        "root_player": 175
+      },
+      "common_prefix_actions": {
+        "mean": 11.301282051282051,
+        "median": 14.0,
+        "p10": 1.0,
+        "p25": 1.0,
+        "p75": 21.0,
+        "p90": 27.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 236
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 32
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 293
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 161
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "5eff448aa6f4509a09d8d53bdda31880f61df26968930ece0fe17749b5a7c953",
+      "occurrences": 26,
+      "positive_occurrences": 19,
+      "negative_occurrences": 7,
+      "cross_outcome_pairs": 133,
+      "first_divergence_actor_counts": {
+        "opponent": 38,
+        "root_player": 95
+      },
+      "common_prefix_actions": {
+        "mean": 7.097744360902255,
+        "median": 6,
+        "p10": 4.0,
+        "p25": 5,
+        "p75": 10,
+        "p90": 10.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 95
+        }
+      ]
+    },
+    {
+      "fingerprint": "616619498016d8166ab408fa9e07173335f0b8c2cd9c12b339d9d0c303b75c39",
+      "occurrences": 50,
+      "positive_occurrences": 28,
+      "negative_occurrences": 22,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 198,
+        "root_player": 418
+      },
+      "common_prefix_actions": {
+        "mean": 24.681818181818183,
+        "median": 18.0,
+        "p10": 14.0,
+        "p25": 17.0,
+        "p75": 31.0,
+        "p90": 40.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 80
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 418
+        }
+      ]
+    },
+    {
+      "fingerprint": "649f72f062542052c46f469ac375504ed6e0a96b23ed26a57a6c1fc20bdf62d3",
+      "occurrences": 49,
+      "positive_occurrences": 27,
+      "negative_occurrences": 22,
+      "cross_outcome_pairs": 594,
+      "first_divergence_actor_counts": {
+        "opponent": 176,
+        "root_player": 418
+      },
+      "common_prefix_actions": {
+        "mean": 15.262626262626263,
+        "median": 12.0,
+        "p10": 4.0,
+        "p25": 8.0,
+        "p75": 21.0,
+        "p90": 30.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 32
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 80
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 162
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 418
+        }
+      ]
+    },
+    {
+      "fingerprint": "6789cd03f4d1f7620c6ceb301a7dd0b387b0814fb0ece17ebe77e1390b7bbe80",
+      "occurrences": 50,
+      "positive_occurrences": 28,
+      "negative_occurrences": 22,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 198,
+        "root_player": 418
+      },
+      "common_prefix_actions": {
+        "mean": 26.681818181818183,
+        "median": 20.0,
+        "p10": 16.0,
+        "p25": 19.0,
+        "p75": 33.0,
+        "p90": 42.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 80
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 418
+        }
+      ]
+    },
+    {
+      "fingerprint": "686ef6270ecac2a82f1aec1c60515c2923521af96745d246b97c95179b2dcd55",
+      "occurrences": 50,
+      "positive_occurrences": 28,
+      "negative_occurrences": 22,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 198,
+        "root_player": 418
+      },
+      "common_prefix_actions": {
+        "mean": 30.681818181818183,
+        "median": 24.0,
+        "p10": 20.0,
+        "p25": 23.0,
+        "p75": 37.0,
+        "p90": 46.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 80
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 418
+        }
+      ]
+    },
+    {
+      "fingerprint": "6b84e461f801065fdb5d6f73179d811e1ff3f952b27de55742a919d847d451dc",
+      "occurrences": 26,
+      "positive_occurrences": 19,
+      "negative_occurrences": 7,
+      "cross_outcome_pairs": 133,
+      "first_divergence_actor_counts": {
+        "opponent": 38,
+        "root_player": 95
+      },
+      "common_prefix_actions": {
+        "mean": 3.0977443609022557,
+        "median": 2,
+        "p10": 0.0,
+        "p25": 1,
+        "p75": 6,
+        "p90": 6.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 95
+        }
+      ]
+    },
+    {
+      "fingerprint": "6cf2a89368ad3ef901da9946798590caef014ed53fd530a20916bd01cb8dfe62",
+      "occurrences": 26,
+      "positive_occurrences": 7,
+      "negative_occurrences": 19,
+      "cross_outcome_pairs": 133,
+      "first_divergence_actor_counts": {
+        "opponent": 95,
+        "root_player": 38
+      },
+      "common_prefix_actions": {
+        "mean": 4.097744360902255,
+        "median": 3,
+        "p10": 1.0,
+        "p25": 2,
+        "p75": 7,
+        "p90": 7.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 95
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 38
+        }
+      ]
+    },
+    {
+      "fingerprint": "6d4a712c37ccea84feedc4febfc2430f423c85a98542c3d0f2cd5422c41ae4c1",
+      "occurrences": 50,
+      "positive_occurrences": 22,
+      "negative_occurrences": 28,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 418,
+        "root_player": 198
+      },
+      "common_prefix_actions": {
+        "mean": 25.681818181818183,
+        "median": 19.0,
+        "p10": 15.0,
+        "p25": 18.0,
+        "p75": 32.0,
+        "p90": 41.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 80
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 418
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "713d82f0e19be40e32d08ba2dff4808f5934ec0b1c6879382f775a0fa67974c6",
+      "occurrences": 28,
+      "positive_occurrences": 7,
+      "negative_occurrences": 21,
+      "cross_outcome_pairs": 147,
+      "first_divergence_actor_counts": {
+        "opponent": 95,
+        "root_player": 52
+      },
+      "common_prefix_actions": {
+        "mean": 7.326530612244898,
+        "median": 7,
+        "p10": 5.0,
+        "p25": 6.0,
+        "p75": 11.0,
+        "p90": 11.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 14
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 95
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "74f5f0a5f5e2a81bc5f2a0c36399a8fde60814b2725104f4a714e9256e1692d0",
+      "occurrences": 37,
+      "positive_occurrences": 12,
+      "negative_occurrences": 25,
+      "cross_outcome_pairs": 300,
+      "first_divergence_actor_counts": {
+        "opponent": 143,
+        "root_player": 157
+      },
+      "common_prefix_actions": {
+        "mean": 13.13,
+        "median": 10.0,
+        "p10": 1.0,
+        "p25": 10.0,
+        "p75": 19.0,
+        "p90": 23.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 86
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 14
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "7513e0218021f9f9b899ce4a1db52a7ac5b63e9c52e66d7797a2031303f9bd93",
+      "occurrences": 50,
+      "positive_occurrences": 28,
+      "negative_occurrences": 22,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 198,
+        "root_player": 418
+      },
+      "common_prefix_actions": {
+        "mean": 16.681818181818183,
+        "median": 10.0,
+        "p10": 6.0,
+        "p25": 9.0,
+        "p75": 23.0,
+        "p90": 32.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 80
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 418
+        }
+      ]
+    },
+    {
+      "fingerprint": "831cf6fa16d7e08cd29f927144b063e36958f619d79e6f8a91518620e448d520",
+      "occurrences": 33,
+      "positive_occurrences": 12,
+      "negative_occurrences": 21,
+      "cross_outcome_pairs": 252,
+      "first_divergence_actor_counts": {
+        "opponent": 95,
+        "root_player": 157
+      },
+      "common_prefix_actions": {
+        "mean": 13.44047619047619,
+        "median": 15.0,
+        "p10": 8.0,
+        "p25": 8.0,
+        "p75": 17.0,
+        "p90": 21.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 14
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 95
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "85198c7985d1549e4a0d5143c89abaa8c9a212ae17d9300689166cb5354f9b73",
+      "occurrences": 33,
+      "positive_occurrences": 12,
+      "negative_occurrences": 21,
+      "cross_outcome_pairs": 252,
+      "first_divergence_actor_counts": {
+        "opponent": 95,
+        "root_player": 157
+      },
+      "common_prefix_actions": {
+        "mean": 11.44047619047619,
+        "median": 13.0,
+        "p10": 6.0,
+        "p25": 6.0,
+        "p75": 15.0,
+        "p90": 19.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 14
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 95
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "85818f8f4f6a2580717e7bfaa06edfe71030e01486d8428676b965faa1df11bd",
+      "occurrences": 50,
+      "positive_occurrences": 22,
+      "negative_occurrences": 28,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 418,
+        "root_player": 198
+      },
+      "common_prefix_actions": {
+        "mean": 21.681818181818183,
+        "median": 15.0,
+        "p10": 11.0,
+        "p25": 14.0,
+        "p75": 28.0,
+        "p90": 37.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 80
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 418
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "85b08c2793ab983279ee4474ddea4694fc84f3effefb7aa62c259c6043792bb0",
+      "occurrences": 50,
+      "positive_occurrences": 22,
+      "negative_occurrences": 28,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 418,
+        "root_player": 198
+      },
+      "common_prefix_actions": {
+        "mean": 29.681818181818183,
+        "median": 23.0,
+        "p10": 19.0,
+        "p25": 22.0,
+        "p75": 36.0,
+        "p90": 45.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 80
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 418
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "86a5fc2ead6624c7351e8ea2623a0e62e2b42f018f3850a9d3c3bc85b9fb2a12",
+      "occurrences": 46,
+      "positive_occurrences": 20,
+      "negative_occurrences": 26,
+      "cross_outcome_pairs": 520,
+      "first_divergence_actor_counts": {
+        "opponent": 345,
+        "root_player": 175
+      },
+      "common_prefix_actions": {
+        "mean": 12.071153846153846,
+        "median": 7.0,
+        "p10": 1.9000000000000057,
+        "p25": 3.0,
+        "p75": 23.0,
+        "p90": 29.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 288
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 32
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 345
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 161
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "8a9eac73e03ab88c8d84ea86c4e1dd8c6d456f4351b1d8ccc51ce3246945c9f9",
+      "occurrences": 37,
+      "positive_occurrences": 25,
+      "negative_occurrences": 12,
+      "cross_outcome_pairs": 300,
+      "first_divergence_actor_counts": {
+        "opponent": 157,
+        "root_player": 143
+      },
+      "common_prefix_actions": {
+        "mean": 14.13,
+        "median": 11.0,
+        "p10": 2.0,
+        "p25": 11.0,
+        "p75": 20.0,
+        "p90": 24.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 86
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 143
+        }
+      ]
+    },
+    {
+      "fingerprint": "8cf611acd8a190c797cb2c684fad032101cb830f5bb231ff68997902a4d5232c",
+      "occurrences": 37,
+      "positive_occurrences": 12,
+      "negative_occurrences": 25,
+      "cross_outcome_pairs": 300,
+      "first_divergence_actor_counts": {
+        "opponent": 143,
+        "root_player": 157
+      },
+      "common_prefix_actions": {
+        "mean": 15.13,
+        "median": 12.0,
+        "p10": 3.0,
+        "p25": 12.0,
+        "p75": 21.0,
+        "p90": 25.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 86
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 14
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "9720a8e7f2f6b004a204bd52434ad561fbb5d88dafedeb217b50b46fcd1654a2",
+      "occurrences": 50,
+      "positive_occurrences": 22,
+      "negative_occurrences": 28,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 418,
+        "root_player": 198
+      },
+      "common_prefix_actions": {
+        "mean": 19.681818181818183,
+        "median": 13.0,
+        "p10": 9.0,
+        "p25": 12.0,
+        "p75": 26.0,
+        "p90": 35.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 80
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 418
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "9c4a3fb03a2c0d7e748234f50eeb5a5119d5c5346362158884357df4a3f0bfb7",
+      "occurrences": 48,
+      "positive_occurrences": 27,
+      "negative_occurrences": 21,
+      "cross_outcome_pairs": 567,
+      "first_divergence_actor_counts": {
+        "opponent": 176,
+        "root_player": 391
+      },
+      "common_prefix_actions": {
+        "mean": 11.989417989417989,
+        "median": 8,
+        "p10": 2.0,
+        "p25": 4.0,
+        "p75": 19.0,
+        "p90": 26.800000000000068
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 32
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 288
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 80
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 162
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 391
+        }
+      ]
+    },
+    {
+      "fingerprint": "9ef94db3f2e97dde90c09fe7f7708ee65dd18f00f479d67a4af8d7123924e03c",
+      "occurrences": 50,
+      "positive_occurrences": 22,
+      "negative_occurrences": 28,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 418,
+        "root_player": 198
+      },
+      "common_prefix_actions": {
+        "mean": 23.681818181818183,
+        "median": 17.0,
+        "p10": 13.0,
+        "p25": 16.0,
+        "p75": 30.0,
+        "p90": 39.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 80
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 418
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "a373a25782c3ddaf57ccb2a4228cbc1639d4b8710c74ddf5ff5148b7fe8c35a2",
+      "occurrences": 28,
+      "positive_occurrences": 21,
+      "negative_occurrences": 7,
+      "cross_outcome_pairs": 147,
+      "first_divergence_actor_counts": {
+        "opponent": 52,
+        "root_player": 95
+      },
+      "common_prefix_actions": {
+        "mean": 8.326530612244898,
+        "median": 8,
+        "p10": 6.0,
+        "p25": 7.0,
+        "p75": 12.0,
+        "p90": 12.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 38
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 95
+        }
+      ]
+    },
+    {
+      "fingerprint": "a7af793e2c3b9b4d09b25fc0619306be56d12cf5a9445028518d87db354247c1",
+      "occurrences": 46,
+      "positive_occurrences": 26,
+      "negative_occurrences": 20,
+      "cross_outcome_pairs": 520,
+      "first_divergence_actor_counts": {
+        "opponent": 175,
+        "root_player": 345
+      },
+      "common_prefix_actions": {
+        "mean": 11.071153846153846,
+        "median": 6.0,
+        "p10": 0.9000000000000057,
+        "p25": 2.0,
+        "p75": 22.0,
+        "p90": 28.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 32
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 288
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 161
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 345
+        }
+      ]
+    },
+    {
+      "fingerprint": "ab0b7d6f4890ebb8cdee758caca41a12aac7b93c36d25e16d636febeca37d5d9",
+      "occurrences": 33,
+      "positive_occurrences": 12,
+      "negative_occurrences": 21,
+      "cross_outcome_pairs": 252,
+      "first_divergence_actor_counts": {
+        "opponent": 95,
+        "root_player": 157
+      },
+      "common_prefix_actions": {
+        "mean": 5.440476190476191,
+        "median": 7.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p75": 9.0,
+        "p90": 13.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 14
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 95
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "aee39179eb03072e2752021334d71da4a3d1f89abd232cb4881159852d2c09a0",
+      "occurrences": 50,
+      "positive_occurrences": 22,
+      "negative_occurrences": 28,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 418,
+        "root_player": 198
+      },
+      "common_prefix_actions": {
+        "mean": 15.681818181818182,
+        "median": 9.0,
+        "p10": 5.0,
+        "p25": 8.0,
+        "p75": 22.0,
+        "p90": 31.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 80
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 418
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "c03714e530afd9c7635578912aa4ea181419da228b26e2e2cc4c3b0e3834b94b",
+      "occurrences": 33,
+      "positive_occurrences": 12,
+      "negative_occurrences": 21,
+      "cross_outcome_pairs": 252,
+      "first_divergence_actor_counts": {
+        "opponent": 95,
+        "root_player": 157
+      },
+      "common_prefix_actions": {
+        "mean": 7.440476190476191,
+        "median": 9.0,
+        "p10": 2.0,
+        "p25": 2.0,
+        "p75": 11.0,
+        "p90": 15.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 14
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 95
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "c7d99afcbf41a7a5d19ad979ac017a28692304a80318983a283999427c28936a",
+      "occurrences": 48,
+      "positive_occurrences": 27,
+      "negative_occurrences": 21,
+      "cross_outcome_pairs": 567,
+      "first_divergence_actor_counts": {
+        "opponent": 176,
+        "root_player": 391
+      },
+      "common_prefix_actions": {
+        "mean": 13.989417989417989,
+        "median": 10,
+        "p10": 4.0,
+        "p25": 6.0,
+        "p75": 21.0,
+        "p90": 28.800000000000068
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 32
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 288
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 80
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 162
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 391
+        }
+      ]
+    },
+    {
+      "fingerprint": "ca42cd74c21fbae0dd6defbad3e5e37169d6e8f20b5adbd248d509f2241e326f",
+      "occurrences": 33,
+      "positive_occurrences": 21,
+      "negative_occurrences": 12,
+      "cross_outcome_pairs": 252,
+      "first_divergence_actor_counts": {
+        "opponent": 157,
+        "root_player": 95
+      },
+      "common_prefix_actions": {
+        "mean": 8.44047619047619,
+        "median": 10.0,
+        "p10": 3.0,
+        "p25": 3.0,
+        "p75": 12.0,
+        "p90": 16.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 95
+        }
+      ]
+    },
+    {
+      "fingerprint": "cdd710d37cae1dd4e99d9e3338aa01c8ea7e8306a467c6f5850bb831f8684ad5",
+      "occurrences": 26,
+      "positive_occurrences": 7,
+      "negative_occurrences": 19,
+      "cross_outcome_pairs": 133,
+      "first_divergence_actor_counts": {
+        "opponent": 95,
+        "root_player": 38
+      },
+      "common_prefix_actions": {
+        "mean": 6.097744360902255,
+        "median": 5,
+        "p10": 3.0,
+        "p25": 4,
+        "p75": 9,
+        "p90": 9.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 95
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 38
+        }
+      ]
+    },
+    {
+      "fingerprint": "d62b6e63b5bcb9d4b74480964c1af2b1f85eae4c3ba76c6515755e142c4a91f6",
+      "occurrences": 50,
+      "positive_occurrences": 22,
+      "negative_occurrences": 28,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 418,
+        "root_player": 198
+      },
+      "common_prefix_actions": {
+        "mean": 17.681818181818183,
+        "median": 11.0,
+        "p10": 7.0,
+        "p25": 10.0,
+        "p75": 24.0,
+        "p90": 33.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 80
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 418
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "da7da8c7a3c0cd32300408ea5f681ed815704e18af4a9a6d7266281235e8dfdd",
+      "occurrences": 48,
+      "positive_occurrences": 21,
+      "negative_occurrences": 27,
+      "cross_outcome_pairs": 567,
+      "first_divergence_actor_counts": {
+        "opponent": 391,
+        "root_player": 176
+      },
+      "common_prefix_actions": {
+        "mean": 14.989417989417989,
+        "median": 11,
+        "p10": 5.0,
+        "p25": 7.0,
+        "p75": 22.0,
+        "p90": 29.800000000000068
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 288
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 80
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 32
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 391
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 162
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "threat_with_defense",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "fingerprint": "da869338854617a1652543221fd1c69ab3ded4e3130b4b0842ec8e95b5450cf1",
+      "occurrences": 33,
+      "positive_occurrences": 21,
+      "negative_occurrences": 12,
+      "cross_outcome_pairs": 252,
+      "first_divergence_actor_counts": {
+        "opponent": 157,
+        "root_player": 95
+      },
+      "common_prefix_actions": {
+        "mean": 10.44047619047619,
+        "median": 12.0,
+        "p10": 5.0,
+        "p25": 5.0,
+        "p75": 14.0,
+        "p90": 18.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 95
+        }
+      ]
+    },
+    {
+      "fingerprint": "e20e0cbededb58f43442c9a996fe55809f0ef5db45d4f17bf591c3a060127535",
+      "occurrences": 23,
+      "positive_occurrences": 19,
+      "negative_occurrences": 4,
+      "cross_outcome_pairs": 76,
+      "first_divergence_actor_counts": {
+        "root_player": 76
+      },
+      "common_prefix_actions": {
+        "mean": 2.9210526315789473,
+        "median": 4.0,
+        "p10": 0.0,
+        "p25": 1.5,
+        "p75": 4.0,
+        "p90": 4.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 19
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 76
+        }
+      ]
+    },
+    {
+      "fingerprint": "e4899cf29bf679815509b7c2ac50120fbc2c03d6ddf5e9d9f7074435938e99f5",
+      "occurrences": 25,
+      "positive_occurrences": 6,
+      "negative_occurrences": 19,
+      "cross_outcome_pairs": 114,
+      "first_divergence_actor_counts": {
+        "opponent": 76,
+        "root_player": 38
+      },
+      "common_prefix_actions": {
+        "mean": 2.6140350877192984,
+        "median": 2.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p75": 5.0,
+        "p90": 5.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 19
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 38
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 76
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 38
+        }
+      ]
+    },
+    {
+      "fingerprint": "ed0c56a93c92356cf5bd9ca499ed0aec4da6c0a1de783e06882cc218f710eecd",
+      "occurrences": 21,
+      "positive_occurrences": 18,
+      "negative_occurrences": 3,
+      "cross_outcome_pairs": 54,
+      "first_divergence_actor_counts": {
+        "root_player": 54
+      },
+      "common_prefix_actions": {
+        "mean": 0,
+        "median": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p90": 0.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 54
+        }
+      ]
+    },
+    {
+      "fingerprint": "f41646b4acb9b205f45779675f8f37820916196f1e88b113ca8827d2230293ab",
+      "occurrences": 21,
+      "positive_occurrences": 3,
+      "negative_occurrences": 18,
+      "cross_outcome_pairs": 54,
+      "first_divergence_actor_counts": {
+        "opponent": 54
+      },
+      "common_prefix_actions": {
+        "mean": 1,
+        "median": 1.0,
+        "p10": 1.0,
+        "p25": 1.0,
+        "p75": 1.0,
+        "p90": 1.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 54
+        }
+      ]
+    },
+    {
+      "fingerprint": "fa1aaf50d1579a73fe780367abc026ee29c1bdb538cec54adc2f025cb2e8f2dc",
+      "occurrences": 22,
+      "positive_occurrences": 19,
+      "negative_occurrences": 3,
+      "cross_outcome_pairs": 57,
+      "first_divergence_actor_counts": {
+        "root_player": 57
+      },
+      "common_prefix_actions": {
+        "mean": 1.894736842105263,
+        "median": 2,
+        "p10": 2.0,
+        "p25": 2,
+        "p75": 2,
+        "p90": 2.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 57
+        }
+      ]
+    },
+    {
+      "fingerprint": "fb569fd3822fe0a066f305b176ccc2ecab46390b263ab6fae3b09fa826684e06",
+      "occurrences": 22,
+      "positive_occurrences": 3,
+      "negative_occurrences": 19,
+      "cross_outcome_pairs": 57,
+      "first_divergence_actor_counts": {
+        "opponent": 57
+      },
+      "common_prefix_actions": {
+        "mean": 2.8947368421052633,
+        "median": 3,
+        "p10": 3.0,
+        "p25": 3,
+        "p75": 3,
+        "p90": 3.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 3
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 57
+        }
+      ]
+    },
+    {
+      "fingerprint": "ff59287d3c05116fa698a2a439fe254870680cea789c07e9654290b02457aee0",
+      "occurrences": 50,
+      "positive_occurrences": 28,
+      "negative_occurrences": 22,
+      "cross_outcome_pairs": 616,
+      "first_divergence_actor_counts": {
+        "opponent": 198,
+        "root_player": 418
+      },
+      "common_prefix_actions": {
+        "mean": 28.681818181818183,
+        "median": 22.0,
+        "p10": 18.0,
+        "p25": 21.0,
+        "p75": 35.0,
+        "p90": 44.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 54
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 1
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 315
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 23
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 80
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 184
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 418
+        }
+      ]
+    },
+    {
+      "fingerprint": "ff7e9b2e551df5479f1dd6bcee946647c4a3220004aecef1f421c1bfcfcd4a9f",
+      "occurrences": 37,
+      "positive_occurrences": 25,
+      "negative_occurrences": 12,
+      "cross_outcome_pairs": 300,
+      "first_divergence_actor_counts": {
+        "opponent": 157,
+        "root_player": 143
+      },
+      "common_prefix_actions": {
+        "mean": 12.13,
+        "median": 9.0,
+        "p10": 0.0,
+        "p25": 9.0,
+        "p75": 18.0,
+        "p90": 22.0
+      },
+      "actor_and_action_kind_pairs": [
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "move",
+          "count": 86
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "move",
+          "negative_action_kind": "wall",
+          "count": 3
+        },
+        {
+          "actor_role": "root_player",
+          "positive_action_kind": "wall",
+          "negative_action_kind": "move",
+          "count": 54
+        }
+      ],
+      "tactical_context_by_actor": [
+        {
+          "actor_role": "opponent",
+          "cohort": "no_threat",
+          "count": 143
+        },
+        {
+          "actor_role": "opponent",
+          "cohort": "threat_with_defense",
+          "count": 14
+        },
+        {
+          "actor_role": "root_player",
+          "cohort": "no_threat",
+          "count": 143
+        }
+      ]
+    }
+  ],
+  "interpretation_limits": [
+    "This is observational attribution, not a counterfactual intervention or proof of causality.",
+    "The actor is identified from the side-to-move in the shared state immediately before the first different observed action.",
+    "Both trajectories are identical through the common prefix; deterministic transition semantics require their divergence states to match exactly.",
+    "The tactical cohort is a one-ply engine classification, not a full strategic evaluation.",
+    "Positive/negative action labels describe terminal trajectory outcome, not action quality.",
+    "All actions are reconstructed from legal transitions; the source dataset contains no stored policy/action field.",
+    "No training, optimizer, target, loss, checkpoint, replay, PUCT, or source dataset is modified."
+  ]
+}
