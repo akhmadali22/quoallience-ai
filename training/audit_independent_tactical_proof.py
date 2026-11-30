@@ -13,19 +13,267 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-from training.audit_divergence_action_outcome_attribution import (
-    EXPECTED_PAIRS,
-    action_payload,
-    first_divergence,
-    load_trajectories,
+import argparse
+import hashlib
+import json
+import math
+import struct
+import time
+from collections import defaultdict
+from pathlib import Path
+
+from quoridor.engine import (
+    GameState, Wall, apply_move, validate_state, legal_pawn_moves,
 )
-from training.audit_first_divergence_actor_attribution import fingerprint
-from quoridor.engine import apply_move, legal_pawn_moves
 from quoridor.neural_ai.encoder import (
-    apply_action_index,
-    encode_state,
-    legal_action_indices,
+    apply_action_index, decode_action, encode_state, legal_action_indices,
 )
+
+EXPECTED_DATASET_SHA256 = "d9e027c3e4537146dcfa7368baee0ccc01be4fbc067bff01f36fc50f859437b9"
+EXPECTED_GAMES = 50
+EXPECTED_RECORDS = 3780
+EXPECTED_CONFLICT_STATES = 52
+EXPECTED_CONFLICT_OCCURRENCES = 1987
+EXPECTED_PAIRS = 19516
+
+
+def fingerprint(encoded: list) -> str:
+    digest = hashlib.sha256()
+
+    def walk(value):
+        if isinstance(value, list):
+            for item in value:
+                walk(item)
+        else:
+            number = float(value)
+            if not math.isfinite(number):
+                raise ValueError("Non-finite encoded state value")
+            digest.update(struct.pack("<f", number))
+
+    walk(encoded)
+    return digest.hexdigest()
+
+
+def action_payload(index: int) -> dict:
+    kind, payload = decode_action(index)
+    if kind == "move":
+        return {"kind": "move", "destination": list(payload)}
+    return {
+        "kind": "wall", "orientation": payload.orientation,
+        "x": payload.x, "y": payload.y,
+    }
+
+
+def same_state(a: GameState, b: GameState) -> bool:
+    return (
+        a.pawns == b.pawns
+        and a.walls == b.walls
+        and a.walls_remaining == b.walls_remaining
+        and a.current_player == b.current_player
+        and a.winner == b.winner
+        and a.ply == b.ply
+    )
+
+
+def reconstruct_action(state, expected_next=None, expected_winner=None,
+                       expected_terminal_ply=None):
+    matches = []
+    for index in legal_action_indices(state):
+        child = apply_action_index(state, index)
+        if expected_next is not None:
+            matched = same_state(child, expected_next)
+        else:
+            matched = (
+                child.winner is not None
+                and child.winner == expected_winner
+                and child.ply == expected_terminal_ply
+            )
+        if matched:
+            matches.append((index, child))
+    if len(matches) != 1:
+        raise ValueError(
+            f"Non-unique action reconstruction at ply {state.ply}: "
+            f"{len(matches)} matches"
+        )
+    return matches[0]
+
+
+def restore_encoded_state(row: dict) -> GameState:
+    planes = row["state"]
+    if len(planes) != 10 or any(
+        len(plane) != 9 or any(len(line) != 9 for line in plane)
+        for plane in planes
+    ):
+        raise ValueError("Encoded state must have shape 10x9x9")
+
+    def one_hot_position(plane, name):
+        found = [
+            (x, y)
+            for y, line in enumerate(plane)
+            for x, value in enumerate(line)
+            if value > 0.5
+        ]
+        if len(found) != 1:
+            raise ValueError(f"{name} must contain one marker, found {len(found)}")
+        return found[0]
+
+    own = one_hot_position(planes[0], "own pawn plane")
+    opponent = one_hot_position(planes[1], "opponent pawn plane")
+    own_goal_rows = [
+        y for y, line in enumerate(planes[2]) if all(v > 0.5 for v in line)
+    ]
+    opponent_goal_rows = [
+        y for y, line in enumerate(planes[3]) if all(v > 0.5 for v in line)
+    ]
+    if own_goal_rows == [0] and opponent_goal_rows == [8]:
+        player = 0
+    elif own_goal_rows == [8] and opponent_goal_rows == [0]:
+        player = 1
+    else:
+        raise ValueError("Cannot infer player identity from goal planes")
+    if player != int(row["player"]):
+        raise ValueError("Encoded side-to-move disagrees with record player")
+
+    pawns = (own, opponent) if player == 0 else (opponent, own)
+    walls = set()
+    for y in range(9):
+        for x in range(9):
+            if planes[4][y][x] > 0.5:
+                if x >= 8 or y >= 8:
+                    raise ValueError("Horizontal wall marker outside 8x8 anchors")
+                walls.add(Wall("H", x, y))
+            if planes[5][y][x] > 0.5:
+                if x >= 8 or y >= 8:
+                    raise ValueError("Vertical wall marker outside 8x8 anchors")
+                walls.add(Wall("V", x, y))
+
+    own_walls = int(round(float(planes[6][0][0]) * 10))
+    opp_walls = int(round(float(planes[7][0][0]) * 10))
+    if not (0 <= own_walls <= 10 and 0 <= opp_walls <= 10):
+        raise ValueError("Invalid remaining wall count")
+    remaining = (
+        (own_walls, opp_walls) if player == 0 else (opp_walls, own_walls)
+    )
+    ply = int(row["ply"])
+    if abs(float(planes[9][0][0]) - min(ply, 200) / 200.0) > 1e-5:
+        raise ValueError("Encoded ply disagrees with metadata")
+
+    state = GameState(
+        pawns=pawns, walls=frozenset(walls), walls_remaining=remaining,
+        current_player=player, winner=None, ply=ply,
+    )
+    validate_state(state)
+    rebuilt = encode_state(state)
+    max_diff = max(
+        abs(float(planes[c][y][x]) - float(rebuilt[c][y][x]))
+        for c in range(10) for y in range(9) for x in range(9)
+    )
+    if max_diff > 1e-5:
+        raise ValueError(f"Encoded state round-trip mismatch: {max_diff}")
+    return state
+
+
+def load_trajectories(dataset: Path):
+    raw = dataset.read_bytes()
+    dataset_sha = hashlib.sha256(raw).hexdigest()
+    if dataset_sha != EXPECTED_DATASET_SHA256:
+        raise ValueError(
+            f"Dataset SHA mismatch: expected {EXPECTED_DATASET_SHA256}, got {dataset_sha}"
+        )
+
+    games = defaultdict(list)
+    for line_number, line in enumerate(raw.decode("utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        record = json.loads(line)
+        required = {"state", "game_id", "ply", "player", "winner", "total_plies"}
+        missing = required - record.keys()
+        if missing:
+            raise ValueError(f"Line {line_number}: missing fields {sorted(missing)}")
+        state = restore_encoded_state({
+            "state": record["state"], "player": record["player"], "ply": record["ply"],
+        })
+        games[int(record["game_id"])].append({
+            "state": state,
+            "fp": fingerprint(record["state"]),
+            "game_id": int(record["game_id"]),
+            "ply": int(record["ply"]),
+            "player": int(record["player"]),
+            "winner": int(record["winner"]),
+            "total_plies": int(record["total_plies"]),
+            "target": 1 if int(record["player"]) == int(record["winner"]) else -1,
+        })
+
+    by_state = defaultdict(list)
+    transitions = 0
+    for game_id, rows in games.items():
+        rows.sort(key=lambda row: row["ply"])
+        total, winner = rows[0]["total_plies"], rows[0]["winner"]
+        if [row["ply"] for row in rows] != list(range(total)):
+            raise ValueError(f"Game {game_id}: incomplete or non-contiguous plies")
+        if any(
+            row["total_plies"] != total or row["winner"] != winner
+            for row in rows
+        ):
+            raise ValueError(f"Game {game_id}: inconsistent terminal metadata")
+        for index, row in enumerate(rows):
+            if index + 1 < len(rows):
+                action, _ = reconstruct_action(
+                    row["state"], expected_next=rows[index + 1]["state"]
+                )
+            else:
+                action, child = reconstruct_action(
+                    row["state"], expected_winner=winner,
+                    expected_terminal_ply=total,
+                )
+                if child.winner != winner or child.ply != total:
+                    raise ValueError(f"Game {game_id}: terminal mismatch")
+            row["action"] = action
+            transitions += 1
+        for index, row in enumerate(rows):
+            suffix = rows[index:]
+            row["trajectory_actions"] = [item["action"] for item in suffix]
+            row["trajectory_states"] = [item["state"] for item in suffix]
+            by_state[row["fp"]].append(row)
+
+    conflicts = {
+        fp: sorted(rows, key=lambda row: (row["game_id"], row["ply"]))
+        for fp, rows in by_state.items()
+        if len({row["target"] for row in rows}) > 1
+    }
+    occurrences = sum(len(rows) for rows in conflicts.values())
+    if (
+        len(games), transitions, len(conflicts), occurrences
+    ) != (
+        EXPECTED_GAMES, EXPECTED_RECORDS,
+        EXPECTED_CONFLICT_STATES, EXPECTED_CONFLICT_OCCURRENCES,
+    ):
+        raise ValueError("Frozen EXP-001 integrity cohort mismatch")
+    return dataset_sha, games, conflicts, transitions
+
+
+def first_divergence(positive: dict, negative: dict):
+    positive_actions = positive["trajectory_actions"]
+    negative_actions = negative["trajectory_actions"]
+    limit = min(len(positive_actions), len(negative_actions))
+    common = 0
+    while (
+        common < limit
+        and positive_actions[common] == negative_actions[common]
+    ):
+        common += 1
+    if common == limit or not same_state(
+        positive["trajectory_states"][common],
+        negative["trajectory_states"][common],
+    ):
+        raise ValueError("Invalid or missing shared first-divergence state")
+    return (
+        common,
+        positive["trajectory_states"][common],
+        positive_actions[common],
+        negative_actions[common],
+    )
+
 
 EXPECTED_STATES = 15
 EXPECTED_ACTIONS = 30
