@@ -121,71 +121,97 @@ def main() -> int:
     all_deltas = {depth: [] for depth in DEPTHS}
     rank_counts = {depth: Counter() for depth in DEPTHS}
     total_evaluations = 0
+    total_comparisons = 0
 
     for fp, item in sorted(states.items()):
-        pos_actions = item["positive_action_indices"]
-        neg_actions = item["negative_action_indices"]
-        actions = sorted(pos_actions | neg_actions)
-        if len(actions) != 2 or len(pos_actions) != 1 or len(neg_actions) != 1:
-            raise ValueError(
-                f"Expected one positive and one negative observed action per state: {fp}"
-            )
-        pos_action = next(iter(pos_actions))
-        neg_action = next(iter(neg_actions))
-        per_depth = {}
+        pos_actions = sorted(item["positive_action_indices"])
+        neg_actions = sorted(item["negative_action_indices"])
+        actions = sorted(set(pos_actions) | set(neg_actions))
+        if not pos_actions or not neg_actions:
+            raise ValueError(f"Missing an outcome class at divergence state: {fp}")
 
+        action_evaluations = {depth: {} for depth in DEPTHS}
         for depth in DEPTHS:
-            pos_eval = evaluate_one(item["state"], pos_action, depth, args.time_limit)
-            neg_eval = evaluate_one(item["state"], neg_action, depth, args.time_limit)
-            total_evaluations += 2
-            delta = (
-                pos_eval["score_actor_perspective"]
-                - neg_eval["score_actor_perspective"]
-            )
-            ranking = rank_label(delta)
-            all_deltas[depth].append(delta)
-            rank_counts[depth][ranking] += 1
-            per_depth[str(depth)] = {
-                "positive_action": action_payload(pos_action),
-                "negative_action": action_payload(neg_action),
-                "positive_score_actor_perspective": pos_eval["score_actor_perspective"],
-                "negative_score_actor_perspective": neg_eval["score_actor_perspective"],
-                "positive_minus_negative_score_actor_perspective": delta,
-                "ranking": ranking,
-                "positive_action_search": pos_eval,
-                "negative_action_search": neg_eval,
-            }
+            for action_index in actions:
+                action_evaluations[depth][action_index] = evaluate_one(
+                    item["state"], action_index, depth, args.time_limit
+                )
+                total_evaluations += 1
 
-        rankings = [per_depth[str(depth)]["ranking"] for depth in DEPTHS]
-        non_tie = [r for r in rankings if r != "tie"]
-        stable_non_tie = len(set(non_tie)) <= 1
+        comparisons = []
+        for pos_action in pos_actions:
+            for neg_action in neg_actions:
+                comparison_by_depth = {}
+                for depth in DEPTHS:
+                    pos_eval = action_evaluations[depth][pos_action]
+                    neg_eval = action_evaluations[depth][neg_action]
+                    delta = pos_eval["score_actor_perspective"] - neg_eval["score_actor_perspective"]
+                    ranking = rank_label(delta)
+                    all_deltas[depth].append(delta)
+                    rank_counts[depth][ranking] += 1
+                    comparison_by_depth[str(depth)] = {
+                        "positive_score_actor_perspective": pos_eval["score_actor_perspective"],
+                        "negative_score_actor_perspective": neg_eval["score_actor_perspective"],
+                        "positive_minus_negative_score_actor_perspective": delta,
+                        "ranking": ranking,
+                    }
+                rankings = [comparison_by_depth[str(depth)]["ranking"] for depth in DEPTHS]
+                non_tie = [ranking for ranking in rankings if ranking != "tie"]
+                comparisons.append({
+                    "positive_action_index": pos_action,
+                    "negative_action_index": neg_action,
+                    "positive_action": action_payload(pos_action),
+                    "negative_action": action_payload(neg_action),
+                    "by_depth": comparison_by_depth,
+                    "ranking_sequence_depth_2_4_6": rankings,
+                    "ranking_stable_across_non_tied_depths": len(set(non_tie)) <= 1,
+                    "has_any_tie": "tie" in rankings,
+                })
+                total_comparisons += 1
+
         state_results.append({
             "divergence_state_fingerprint": fp,
             "divergence_ply": item["state"].ply,
             "actor_player": item["actor_player"],
-            "positive_action_index": pos_action,
-            "negative_action_index": neg_action,
-            "by_depth": per_depth,
-            "ranking_sequence_depth_2_4_6": rankings,
-            "ranking_stable_across_non_tied_depths": stable_non_tie,
-            "has_any_tie": "tie" in rankings,
+            "positive_action_indices": pos_actions,
+            "negative_action_indices": neg_actions,
+            "unique_observed_action_count": len(actions),
+            "unique_positive_negative_action_comparisons": len(comparisons),
+            "action_evaluations_by_depth": {
+                str(depth): {
+                    str(action): action_evaluations[depth][action]
+                    for action in actions
+                }
+                for depth in DEPTHS
+            },
+            "comparisons": comparisons,
         })
 
+    flat_comparisons = [
+        comparison
+        for state_result in state_results
+        for comparison in state_result["comparisons"]
+    ]
     transitions = []
     for left, right in zip(DEPTHS, DEPTHS[1:]):
         changed = sum(
-            row["by_depth"][str(left)]["ranking"]
-            != row["by_depth"][str(right)]["ranking"]
-            for row in state_results
+            row["by_depth"][str(left)]["ranking"] != row["by_depth"][str(right)]["ranking"]
+            for row in flat_comparisons
         )
         transitions.append({
             "from_depth": left,
             "to_depth": right,
             "ranking_reversals_or_tie_changes": changed,
-            "state_count": len(state_results),
+            "comparison_count": len(flat_comparisons),
         })
 
-    stable_count = sum(r["ranking_stable_across_non_tied_depths"] for r in state_results)
+    stable_count = sum(
+        row["ranking_stable_across_non_tied_depths"] for row in flat_comparisons
+    )
+    stable_state_count = sum(
+        all(row["ranking_stable_across_non_tied_depths"] for row in state["comparisons"])
+        for state in state_results
+    )
     summary = {
         "experiment": "evaluator_robustness_depth_sensitivity_audit",
         "dataset": str(args.dataset),
@@ -200,7 +226,7 @@ def main() -> int:
                 len(r["positive_action_indices"] | r["negative_action_indices"])
                 for r in states.values()
             ),
-            "action_depth_evaluations": total_evaluations,
+            "action_depth_evaluations": total_evaluations,\n            "unique_positive_negative_action_comparisons": total_comparisons,
             "all_states_reconstructed_from_common_prefix": True,
             "dataset_sha256_matches_pinned_source": True,
         },
@@ -236,7 +262,7 @@ def main() -> int:
             "Depth stability is not evidence that the heuristic evaluator is objectively correct.",
             "The evaluator shares static evaluation and candidate-wall generation with advanced_ai and is not independent of the historical teacher.",
             "Wall candidates remain pruned to at most eight per node; the search is not exhaustive.",
-            "Only two actions actually observed at each divergence state are compared; unobserved legal actions are not ranked.",
+            "All observed positive-trajectory actions are compared against all observed negative-trajectory actions at each divergence state; unobserved legal actions are not ranked.",
             "There are only 15 unique divergence states. Repeated trajectory-pair rows are not treated as independent samples.",
             "Depth changes can alter both horizon and search tree; ranking reversals indicate sensitivity, not necessarily an implementation defect.",
         ],
@@ -251,7 +277,7 @@ def main() -> int:
     print(json.dumps({
         key: summary[key] for key in (
             "integrity", "ranking_counts_by_depth", "ranking_transition_sensitivity",
-            "states_stable_across_non_tied_depths", "states_total", "stable_state_pct",
+            "comparisons_stable_across_non_tied_depths", "comparisons_total",\n            "stable_comparison_pct", "states_with_all_comparisons_stable", "states_total", "stable_state_pct",
             "score_delta_summary_by_depth", "elapsed_seconds",
         )
     }, indent=2))
