@@ -281,7 +281,8 @@ def main() -> int:
     print(json.dumps({
         key: summary[key] for key in (
             "integrity", "ranking_counts_by_depth", "ranking_transition_sensitivity",
-            "comparisons_stable_across_non_tied_depths", "comparisons_total",\n            "stable_comparison_pct", "states_with_all_comparisons_stable", "states_total", "stable_state_pct",
+            "comparisons_stable_across_non_tied_depths", "comparisons_total",
+            "stable_comparison_pct", "states_with_all_comparisons_stable", "states_total", "stable_state_pct",
             "score_delta_summary_by_depth", "elapsed_seconds",
         )
     }, indent=2))
