@@ -16,7 +16,7 @@ This is a robustness check of the reference evaluator, not a new source of groun
 
 ## Method
 
-For each of the 15 states, evaluate its positive-trajectory action and negative-trajectory action at search depths 2, 4, and 6 **after applying the forced observed action**.
+For each of the 15 states, evaluate every unique observed action at search depths 2, 4, and 6 **after applying the forced observed action**. At each depth, compare the Cartesian product of observed positive-trajectory actions against observed negative-trajectory actions. A state may have multiple distinct observed actions in either outcome class, so the audit must not assume exactly one action per class.
 
 The audit calls the existing `QuoridorAI._minimax` implementation and preserves:
 - `max_wall_candidates=8`
@@ -49,8 +49,9 @@ data/diagnostics/evaluator_robustness_depth_sensitivity/run_001/summary.json
 ## Read the results
 
 - `ranking_counts_by_depth`: number of states where the positive action scores higher, negative action scores higher, or the two tie, from the actor's perspective.
-- `ranking_transition_sensitivity`: number of states whose ranking changes between depths 2→4 and 4→6. A tie entering or leaving also counts as a change.
-- `states_stable_across_non_tied_depths`: states whose non-tied rankings do not contradict each other across all three depths.
+- `ranking_transition_sensitivity`: number of positive/negative observed-action comparisons whose ranking changes between depths 2→4 and 4→6. A tie entering or leaving also counts as a change.
+- `comparisons_stable_across_non_tied_depths`: pairwise action comparisons whose non-tied rankings do not contradict each other across all three depths.
+- `states_with_all_comparisons_stable`: states for which every positive/negative action comparison is stable.
 - `score_delta_summary_by_depth`: descriptive score-gap statistics. Mate-scale values can dominate means, so inspect medians and per-state rows as well.
 - `per_state`: the action scores, node counts, timing, and ranking at each depth.
 
