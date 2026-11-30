@@ -16,7 +16,7 @@ This is a robustness check of the reference evaluator, not a new source of groun
 
 ## Method
 
-For each of the 15 states, evaluate every unique observed action at search depths 2, 4, and 6 **after applying the forced observed action**. At each depth, compare the Cartesian product of observed positive-trajectory actions against observed negative-trajectory actions. A state may have multiple distinct observed actions in either outcome class, so the audit must not assume exactly one action per class.
+For each of the 15 states, evaluate every unique observed action at search depths 2, 4, and 6 **after applying the forced observed action**. At each depth, compare only the distinct positive/negative action pairs that actually occur in the trajectory-pair data. A state may have multiple distinct observed actions in either outcome class, so the audit must not assume exactly one action per class or invent unobserved Cartesian combinations.
 
 The audit calls the existing `QuoridorAI._minimax` implementation and preserves:
 - `max_wall_candidates=8`
