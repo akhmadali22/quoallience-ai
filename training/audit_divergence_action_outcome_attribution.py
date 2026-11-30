@@ -319,7 +319,7 @@ def main() -> int:
             "max_wall_candidates_per_node": MAX_WALL_CANDIDATES,
             "transposition_table_limit": TRANSPOSITION_TABLE_LIMIT,
             "history": "empty; a fresh evaluator instance is used per divergence state",
-            "perspective": "minimax searches from the divergence actor perspective, then scores are sign-normalized to the original root player perspective",
+            "perspective": "minimax scores are retained in divergence-actor perspective and sign-normalized separately for each trajectory pair using that pair's original root player",
             "wall_candidate_policy": "existing deterministic path-based candidate pruning; not exhaustive over all legal walls",
             "timeout_policy": "one-hour safety deadline; any timeout aborts the audit, so no mixed-depth rows are emitted",
             "neural_checkpoint_used": False,
