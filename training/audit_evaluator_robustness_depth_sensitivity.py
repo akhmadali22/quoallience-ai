@@ -226,7 +226,8 @@ def main() -> int:
                 len(r["positive_action_indices"] | r["negative_action_indices"])
                 for r in states.values()
             ),
-            "action_depth_evaluations": total_evaluations,\n            "unique_positive_negative_action_comparisons": total_comparisons,
+            "action_depth_evaluations": total_evaluations,
+            "unique_positive_negative_action_comparisons": total_comparisons,
             "all_states_reconstructed_from_common_prefix": True,
             "dataset_sha256_matches_pinned_source": True,
         },
@@ -247,9 +248,12 @@ def main() -> int:
             str(depth): dict(rank_counts[depth]) for depth in DEPTHS
         },
         "ranking_transition_sensitivity": transitions,
-        "states_stable_across_non_tied_depths": stable_count,
+        "comparisons_stable_across_non_tied_depths": stable_count,
+        "comparisons_total": len(flat_comparisons),
+        "stable_comparison_pct": 100.0 * stable_count / len(flat_comparisons),
+        "states_with_all_comparisons_stable": stable_state_count,
         "states_total": len(state_results),
-        "stable_state_pct": 100.0 * stable_count / len(state_results),
+        "stable_state_pct": 100.0 * stable_state_count / len(state_results),
         "score_delta_summary_by_depth": {
             str(depth): {
                 "mean": statistics.mean(all_deltas[depth]),
