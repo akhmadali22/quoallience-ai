@@ -129,8 +129,8 @@ def first_divergence(positive: dict, negative: dict):
     return common, state, pa[common], na[common]
 
 
-def evaluate_actions(state, root_player: int, action_indices: set[int]) -> dict[int, dict]:
-    """Fixed-depth minimax from the original root player's perspective."""
+def evaluate_actions(state, action_indices: set[int]) -> dict[int, dict]:
+    """Fixed-depth minimax, retaining scores in the divergence actor's perspective."""
     config = AIConfig(
         time_limit=3600.0,
         max_depth=EVALUATOR_DEPTH_AFTER_ACTION,
@@ -154,7 +154,6 @@ def evaluate_actions(state, root_player: int, action_indices: set[int]) -> dict[
                 "audit aborted rather than mixing search depths."
             ) from exc
         results[action_index] = {
-            "score_root_perspective": float(score if actor_player == root_player else -score),
             "score_actor_perspective": float(score),
             "action": action_payload(action_index),
             "terminal_after_forced_action": child.winner is not None,
@@ -198,11 +197,11 @@ def main() -> int:
                 encoded_fp = fingerprint(encode_state(state))
                 record = state_records.setdefault(encoded_fp, {
                     "state": state,
-                    "root_player": positive["state"].current_player,
+                    "actor_player": state.current_player,
                     "actions": set(),
                 })
-                if record["root_player"] != positive["state"].current_player:
-                    raise ValueError("Same divergence fingerprint has inconsistent root perspective")
+                if record["actor_player"] != state.current_player:
+                    raise ValueError("Same divergence fingerprint has inconsistent actor identity")
                 if "tactical_context" not in record:
                     record["tactical_context"] = label_position(state)
                 record["actions"].update((positive_action, negative_action))
@@ -232,10 +231,10 @@ def main() -> int:
     evaluations = {}
     evaluator_stats = {}
     for fp, record in sorted(state_records.items()):
-        values = evaluate_actions(record["state"], record["root_player"], record["actions"])
+        values = evaluate_actions(record["state"], record["actions"])
         evaluations[fp] = values
         evaluator_stats[fp] = {
-            "root_player": record["root_player"],
+            "actor_player": record["actor_player"],
             "divergence_ply": record["state"].ply,
             "unique_observed_actions_evaluated": len(values),
             "nodes_cumulative": max((v["nodes_cumulative"] for v in values.values()), default=0),
@@ -244,8 +243,15 @@ def main() -> int:
 
     for row in pair_specs:
         values = evaluations[row["divergence_state_fingerprint"]]
-        positive_score = values[row["positive_action_index"]]["score_root_perspective"]
-        negative_score = values[row["negative_action_index"]]["score_root_perspective"]
+        actor_player = row["actor_player_id"]
+        root_player = row["root_player_id"]
+        perspective_sign = 1.0 if actor_player == root_player else -1.0
+        positive_score = (
+            perspective_sign * values[row["positive_action_index"]]["score_actor_perspective"]
+        )
+        negative_score = (
+            perspective_sign * values[row["negative_action_index"]]["score_actor_perspective"]
+        )
         delta = positive_score - negative_score
         row.update({
             "positive_action": values[row["positive_action_index"]]["action"],
@@ -313,7 +319,7 @@ def main() -> int:
             "max_wall_candidates_per_node": MAX_WALL_CANDIDATES,
             "transposition_table_limit": TRANSPOSITION_TABLE_LIMIT,
             "history": "empty; a fresh evaluator instance is used per divergence state",
-            "perspective": "minimax searches from the divergence actor perspective, then scores are sign-normalized to the original root player perspective",
+            "perspective": "minimax scores are retained in divergence-actor perspective and sign-normalized separately for each trajectory pair using that pair's original root player",
             "wall_candidate_policy": "existing deterministic path-based candidate pruning; not exhaustive over all legal walls",
             "timeout_policy": "one-hour safety deadline; any timeout aborts the audit, so no mixed-depth rows are emitted",
             "neural_checkpoint_used": False,
