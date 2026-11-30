@@ -98,12 +98,14 @@ def main() -> int:
                     "state": state,
                     "positive_action_indices": set(),
                     "negative_action_indices": set(),
+                    "observed_action_pairs": set(),
                     "actor_player": state.current_player,
                 })
                 if item["actor_player"] != state.current_player:
                     raise ValueError("Divergence fingerprint has inconsistent actor")
                 item["positive_action_indices"].add(pos_action)
                 item["negative_action_indices"].add(neg_action)
+                item["observed_action_pairs"].add((pos_action, neg_action))
                 pair_count += 1
 
     if pair_count != EXPECTED_PAIRS:
@@ -139,8 +141,7 @@ def main() -> int:
                 total_evaluations += 1
 
         comparisons = []
-        for pos_action in pos_actions:
-            for neg_action in neg_actions:
+        for pos_action, neg_action in sorted(item["observed_action_pairs"]):
                 comparison_by_depth = {}
                 for depth in DEPTHS:
                     pos_eval = action_evaluations[depth][pos_action]
@@ -227,7 +228,7 @@ def main() -> int:
                 for r in states.values()
             ),
             "action_depth_evaluations": total_evaluations,
-            "unique_positive_negative_action_comparisons": total_comparisons,
+            "unique_observed_positive_negative_action_pairs": total_comparisons,
             "all_states_reconstructed_from_common_prefix": True,
             "dataset_sha256_matches_pinned_source": True,
         },
@@ -266,7 +267,7 @@ def main() -> int:
             "Depth stability is not evidence that the heuristic evaluator is objectively correct.",
             "The evaluator shares static evaluation and candidate-wall generation with advanced_ai and is not independent of the historical teacher.",
             "Wall candidates remain pruned to at most eight per node; the search is not exhaustive.",
-            "All observed positive-trajectory actions are compared against all observed negative-trajectory actions at each divergence state; unobserved legal actions are not ranked.",
+            "Only distinct positive/negative action pairs actually observed in trajectory pairs are compared; Cartesian combinations not observed in the dataset are not invented, and unobserved legal actions are not ranked.",
             "There are only 15 unique divergence states. Repeated trajectory-pair rows are not treated as independent samples.",
             "Depth changes can alter both horizon and search tree; ranking reversals indicate sensitivity, not necessarily an implementation defect.",
         ],
