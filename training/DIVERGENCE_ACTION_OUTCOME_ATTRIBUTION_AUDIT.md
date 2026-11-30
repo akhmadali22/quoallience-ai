@@ -29,7 +29,7 @@ For each unique divergence state:
 1. Collect the distinct positive-trajectory and negative-trajectory actions actually observed at that state.
 2. Apply each distinct action once.
 3. Search the resulting position with deterministic alpha-beta minimax to a fixed depth of **2 additional plies after the forced observed action**.
-4. Run minimax from the divergence actor's perspective, then sign-normalize the result to the original root state's player-to-move perspective. This keeps the evaluator's root-turn and opponent-reply candidate logic aligned with the actual side to move.
+4. Retain each minimax score in the divergence actor's perspective. Convert it separately for every trajectory pair to that pair's original root-player perspective: keep the sign when actor and root player IDs match; invert it when they differ. This is necessary because the side-to-move state encoding can be shared by pairs whose original root players differ.
 5. Use a fresh evaluator instance per divergence state. Its actual-game history is empty.
 6. Use the existing deterministic path-based wall candidate generator, capped at 8 wall candidates per node.
 7. Abort if the one-hour safety deadline is reached; do not emit mixed-depth results.
