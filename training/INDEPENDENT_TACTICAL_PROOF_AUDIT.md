@@ -51,6 +51,7 @@ data/diagnostics/independent_tactical_proof/run_001/summary.json
 ## Independence and limits
 
 - Uses `quoridor.engine` legal-action and transition rules only.
+- Reconstructs the pinned dataset locally; it does not import other audit/training modules or load a model/checkpoint.
 - Does not import or call `advanced_ai.py`.
 - Does not use static evaluation, candidate-wall pruning, neural checkpoints, training, or MCTS.
 - Opponent replies and actor immediate pawn wins are exhaustive within this horizon.
