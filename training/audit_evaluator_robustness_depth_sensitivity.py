@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import statistics
@@ -111,6 +110,12 @@ def main() -> int:
         raise ValueError(f"Expected {EXPECTED_PAIRS} pairs, got {pair_count}")
     if len(states) != EXPECTED_STATES:
         raise ValueError(f"Expected {EXPECTED_STATES} divergence states, got {len(states)}")
+    unique_action_count = sum(
+        len(r["positive_action_indices"] | r["negative_action_indices"])
+        for r in states.values()
+    )
+    if unique_action_count != EXPECTED_ACTIONS:
+        raise ValueError(f"Expected {EXPECTED_ACTIONS} unique observed actions, got {unique_action_count}")
 
     state_results = []
     all_deltas = {depth: [] for depth in DEPTHS}
