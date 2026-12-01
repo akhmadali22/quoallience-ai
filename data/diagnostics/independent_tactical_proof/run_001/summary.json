@@ -1,0 +1,911 @@
+{
+  "action_tactical_status_counts": {
+    "no_immediate_win_proven_within_horizon": 29,
+    "opponent_has_immediate_winning_reply": 1
+  },
+  "dataset": "data/experiments/exp_001/heuristic_decisive_games.jsonl",
+  "dataset_sha256": "d9e027c3e4537146dcfa7368baee0ccc01be4fbc067bff01f36fc50f859437b9",
+  "elapsed_seconds": 53.61,
+  "experiment": "independent_tactical_proof_audit",
+  "integrity": {
+    "all_observed_actions_legal_at_divergence": true,
+    "conflicting_root_states": 52,
+    "cross_outcome_pairs": 19516,
+    "dataset_sha256_matches_pinned_source": true,
+    "games": 50,
+    "records_and_verified_transitions": 3780,
+    "unique_divergence_states": 15,
+    "unique_observed_actions": 30
+  },
+  "interpretation_limits": [
+    "This proves only immediate wins or immediate winning opportunities within the tested action-reply-action horizon.",
+    "No immediate win found does not prove a forced loss, a draw, or strategic inferiority.",
+    "The audit uses the project's engine rules; it is independent of advanced_ai heuristics, not an independent reimplementation of Quoridor rules.",
+    "The 15 divergence states are a small, selected cohort, not a representative sample of all positions.",
+    "The same observed action can occur in both positive and negative trajectory groups; labels are descriptive memberships, not action-quality ground truth."
+  ],
+  "label_status_counts": {
+    "negative": {
+      "no_immediate_win_proven_within_horizon": 29,
+      "opponent_has_immediate_winning_reply": 1
+    },
+    "positive": {
+      "no_immediate_win_proven_within_horizon": 29,
+      "opponent_has_immediate_winning_reply": 1
+    }
+  },
+  "method": {
+    "actor_immediate_win_check_is_exhaustive_over_legal_pawn_moves": true,
+    "advanced_ai_used": false,
+    "mcts_used": false,
+    "neural_network_or_checkpoint_used": false,
+    "opponent_replies_are_exhaustive": true,
+    "rules_source": "quoridor.engine legal pawn moves, legal walls, and state transitions via neural_ai.encoder action adapter",
+    "search_scope": "Apply the observed action; enumerate every legal opponent reply; for each non-terminal reply, test every legal actor pawn move for an immediate goal-row win.",
+    "static_evaluation_used": false,
+    "trajectory_label_is_not_treated_as_tactical_ground_truth": true,
+    "wall_candidate_pruning_used": false
+  },
+  "per_state": [
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              2,
+              2
+            ],
+            "kind": "move"
+          },
+          "action_index": 20,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 110,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 110,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "destination": [
+              3,
+              3
+            ],
+            "kind": "move"
+          },
+          "action_index": 30,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 110,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 110,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 0,
+      "divergence_ply": 24,
+      "divergence_state_fingerprint": "14f357603d2490d07791cbb543b4abacf61e1ba741406bb2c1dfb51102e5b70e",
+      "legal_action_count_at_divergence": 110,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              5,
+              7
+            ],
+            "kind": "move"
+          },
+          "action_index": 68,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 117,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 117,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "kind": "wall",
+            "orientation": "V",
+            "x": 0,
+            "y": 2
+          },
+          "action_index": 161,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 112,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 112,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 1,
+      "divergence_ply": 21,
+      "divergence_state_fingerprint": "58095a3964984ac98ef2e70f271034afd9664c754df1ac6000db04605b835679",
+      "legal_action_count_at_divergence": 117,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              6,
+              7
+            ],
+            "kind": "move"
+          },
+          "action_index": 69,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 114,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 114,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "kind": "wall",
+            "orientation": "H",
+            "x": 5,
+            "y": 0
+          },
+          "action_index": 86,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 110,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 110,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 1,
+      "divergence_ply": 23,
+      "divergence_state_fingerprint": "599d9ec08e57b184d699c458e57e95a8fc7664b8058981dbfa6ec72f182370fc",
+      "legal_action_count_at_divergence": 114,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              3,
+              2
+            ],
+            "kind": "move"
+          },
+          "action_index": 21,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 120,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 120,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "destination": [
+              5,
+              2
+            ],
+            "kind": "move"
+          },
+          "action_index": 23,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 120,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 120,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 0,
+      "divergence_ply": 16,
+      "divergence_state_fingerprint": "649f72f062542052c46f469ac375504ed6e0a96b23ed26a57a6c1fc20bdf62d3",
+      "legal_action_count_at_divergence": 120,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              1,
+              1
+            ],
+            "kind": "move"
+          },
+          "action_index": 10,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 98,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 98,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "destination": [
+              3,
+              1
+            ],
+            "kind": "move"
+          },
+          "action_index": 12,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 98,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 98,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 0,
+      "divergence_ply": 44,
+      "divergence_state_fingerprint": "6b84e461f801065fdb5d6f73179d811e1ff3f952b27de55742a919d847d451dc",
+      "legal_action_count_at_divergence": 96,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              3,
+              5
+            ],
+            "kind": "move"
+          },
+          "action_index": 48,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": true,
+          "opponent_immediate_winning_replies": [
+            {
+              "action": {
+                "destination": [
+                  4,
+                  0
+                ],
+                "kind": "move"
+              },
+              "action_index": 4
+            }
+          ],
+          "opponent_legal_replies": 103,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 102,
+          "tactical_status": "opponent_has_immediate_winning_reply",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "kind": "wall",
+            "orientation": "H",
+            "x": 3,
+            "y": 0
+          },
+          "action_index": 84,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 99,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 99,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 1,
+      "divergence_ply": 39,
+      "divergence_state_fingerprint": "713d82f0e19be40e32d08ba2dff4808f5934ec0b1c6879382f775a0fa67974c6",
+      "legal_action_count_at_divergence": 104,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              1,
+              2
+            ],
+            "kind": "move"
+          },
+          "action_index": 19,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 117,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 117,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "kind": "wall",
+            "orientation": "H",
+            "x": 6,
+            "y": 7
+          },
+          "action_index": 143,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 114,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 114,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 0,
+      "divergence_ply": 20,
+      "divergence_state_fingerprint": "9c4a3fb03a2c0d7e748234f50eeb5a5119d5c5346362158884357df4a3f0bfb7",
+      "legal_action_count_at_divergence": 117,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              1,
+              2
+            ],
+            "kind": "move"
+          },
+          "action_index": 19,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 114,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 114,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "destination": [
+              3,
+              2
+            ],
+            "kind": "move"
+          },
+          "action_index": 21,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 114,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 114,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 0,
+      "divergence_ply": 22,
+      "divergence_state_fingerprint": "a7af793e2c3b9b4d09b25fc0619306be56d12cf5a9445028518d87db354247c1",
+      "legal_action_count_at_divergence": 114,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              4,
+              5
+            ],
+            "kind": "move"
+          },
+          "action_index": 49,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 103,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 103,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "destination": [
+              5,
+              6
+            ],
+            "kind": "move"
+          },
+          "action_index": 59,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 103,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 103,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 1,
+      "divergence_ply": 37,
+      "divergence_state_fingerprint": "ab0b7d6f4890ebb8cdee758caca41a12aac7b93c36d25e16d636febeca37d5d9",
+      "legal_action_count_at_divergence": 104,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              2,
+              7
+            ],
+            "kind": "move"
+          },
+          "action_index": 65,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 125,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 125,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "kind": "wall",
+            "orientation": "H",
+            "x": 3,
+            "y": 1
+          },
+          "action_index": 92,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 120,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 120,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 1,
+      "divergence_ply": 15,
+      "divergence_state_fingerprint": "aee39179eb03072e2752021334d71da4a3d1f89abd232cb4881159852d2c09a0",
+      "legal_action_count_at_divergence": 124,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              2,
+              1
+            ],
+            "kind": "move"
+          },
+          "action_index": 11,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 98,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 98,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "destination": [
+              4,
+              1
+            ],
+            "kind": "move"
+          },
+          "action_index": 13,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 98,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 98,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 0,
+      "divergence_ply": 46,
+      "divergence_state_fingerprint": "e20e0cbededb58f43442c9a996fe55809f0ef5db45d4f17bf591c3a060127535",
+      "legal_action_count_at_divergence": 96,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              2,
+              5
+            ],
+            "kind": "move"
+          },
+          "action_index": 47,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 96,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 96,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "destination": [
+              3,
+              6
+            ],
+            "kind": "move"
+          },
+          "action_index": 57,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 96,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 96,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 1,
+      "divergence_ply": 45,
+      "divergence_state_fingerprint": "e4899cf29bf679815509b7c2ac50120fbc2c03d6ddf5e9d9f7074435938e99f5",
+      "legal_action_count_at_divergence": 98,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              5,
+              1
+            ],
+            "kind": "move"
+          },
+          "action_index": 14,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 92,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 92,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "kind": "wall",
+            "orientation": "V",
+            "x": 1,
+            "y": 4
+          },
+          "action_index": 178,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 86,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 86,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 0,
+      "divergence_ply": 50,
+      "divergence_state_fingerprint": "ed0c56a93c92356cf5bd9ca499ed0aec4da6c0a1de783e06882cc218f710eecd",
+      "legal_action_count_at_divergence": 90,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              5,
+              1
+            ],
+            "kind": "move"
+          },
+          "action_index": 14,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 98,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 98,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "kind": "wall",
+            "orientation": "V",
+            "x": 1,
+            "y": 6
+          },
+          "action_index": 194,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 91,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 91,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 0,
+      "divergence_ply": 48,
+      "divergence_state_fingerprint": "fa1aaf50d1579a73fe780367abc026ee29c1bdb538cec54adc2f025cb2e8f2dc",
+      "legal_action_count_at_divergence": 96,
+      "observed_action_count": 2
+    },
+    {
+      "actions": [
+        {
+          "action": {
+            "destination": [
+              2,
+              3
+            ],
+            "kind": "move"
+          },
+          "action_index": 29,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 107,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 107,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        },
+        {
+          "action": {
+            "destination": [
+              4,
+              3
+            ],
+            "kind": "move"
+          },
+          "action_index": 31,
+          "actor_immediate_wins_by_opponent_reply": [],
+          "all_opponent_replies_allow_actor_immediate_win": false,
+          "opponent_can_win_immediately": false,
+          "opponent_immediate_winning_replies": [],
+          "opponent_legal_replies": 107,
+          "replies_after_which_actor_has_immediate_win": 0,
+          "replies_after_which_actor_has_no_immediate_win": 107,
+          "tactical_status": "no_immediate_win_proven_within_horizon",
+          "terminal_after_action": false,
+          "trajectory_outcome_labels": [
+            "negative",
+            "positive"
+          ],
+          "winner_after_action": null
+        }
+      ],
+      "actor_player": 0,
+      "divergence_ply": 28,
+      "divergence_state_fingerprint": "ff7e9b2e551df5479f1dd6bcee946647c4a3220004aecef1f421c1bfcfcd4a9f",
+      "legal_action_count_at_divergence": 108,
+      "observed_action_count": 2
+    }
+  ],
+  "total_opponent_legal_replies_examined": 3190
+}
