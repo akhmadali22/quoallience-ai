@@ -51,9 +51,17 @@ def create_game(request: NewGameRequest):
             first_player=request.first_player,
             ai_time_limit=55,
             ai_max_depth=5,
+            ai_simulations=request.simulations,
         )
 
-        game_services[session.game_id] = GameService(session)
+        try:
+            game_services[session.game_id] = GameService(session)
+        except (FileNotFoundError, ImportError, RuntimeError) as exc:
+            game_manager.delete_game(session.game_id)
+            raise HTTPException(
+                status_code=503,
+                detail=f"Neural AI tidak dapat diinisialisasi: {exc}",
+            ) from exc
 
         return session.to_dict()
 
@@ -178,8 +186,10 @@ def get_history(game_id: str):
 @app.delete("/api/games/{game_id}")
 def delete_game(game_id: str):
     try:
+        service = game_services.pop(game_id, None)
+        if service is not None:
+            service.abort("Game deleted from frontend")
         game_manager.delete_game(game_id)
-        game_services.pop(game_id, None)
 
         return {
             "game_id": game_id,
