@@ -84,9 +84,10 @@ duplicate game IDs and malformed result metadata.
 3. AI moves enter policy replay only if a real search distribution was supplied
    to the recorder. A selected AI action alone is not treated as a policy
    distribution.
-4. The existing value-only trainer randomly splits positions, not whole games.
-   It must not be used for a serious validation claim until its split is changed
-   to group by `game_id`. Positions from one game are strongly correlated.
+4. The value-only trainer now groups validation by `game_id` when every sample
+   has one, preventing positions from the same trajectory from leaking across
+   train/validation. If `game_id` is missing, it warns and falls back to a row
+   split; do not use that fallback for a serious validation claim.
 5. Keep sessions/checkpoints separate. Do not overwrite raw game logs or use
    the same games in both training and evaluation.
 6. Collect multiple games with varied seats, opponents, and openings. One game
