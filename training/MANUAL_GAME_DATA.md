@@ -23,6 +23,32 @@ remains under `pending/`; it is preserved for recovery but is not converted into
 training data automatically. A draw must be explicitly finalized as a draw. Reaching a move limit
 or closing the application must not silently become a draw.
 
+## Play against the neural AI from a terminal
+
+A minimal playable terminal interface is included. It uses the existing engine,
+checkpoint loader, and MCTS, and records both human moves and the AI's actual
+MCTS visit distribution.
+
+```bash
+python -m training.play_manual \\
+    --checkpoint models/checkpoints/neural_v1.pt \\
+    --human-player 0 \\
+    --simulations 64 \\
+    --output-dir data/manual_games/session_001
+```
+
+Controls:
+
+- `m x y`: move pawn to square (x,y), coordinates 0..8.
+- `h x y`: place horizontal wall, coordinates 0..7.
+- `v x y`: place vertical wall, coordinates 0..7.
+- `q`: abort and preserve the game as aborted.
+
+Player A (0) starts at the bottom and moves toward row 0. Player B (1) starts
+at the top and moves toward row 8. Use `--human-player 1` to play as B.
+The default maximum ply limit is 200; hitting it records an aborted game, not
+a draw. Change it with `--max-plies` if needed.
+
 ## Recording API
 
 The recorder is UI-independent. The existing manual-play interface can call it
@@ -95,5 +121,6 @@ duplicate game IDs and malformed result metadata.
 6. Collect multiple games with varied seats, opponents, and openings. One game
    is a recording smoke test, not a useful training corpus.
 
-This stage only implements collection, conversion, and structural validation.
-It does not start training or modify the model.
+The terminal interface provides a first end-to-end manual-play route. It does not
+modify the model or start training. A graphical UI can later use the same
+recorder API.
