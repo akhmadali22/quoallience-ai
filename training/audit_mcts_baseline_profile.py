@@ -102,14 +102,27 @@ def summarize(rows):
         out[key] = {"mean": statistics.fmean(xs), "median": statistics.median(xs),
                     "p90": pct(xs, .9), "min": min(xs), "max": max(xs)}
     depths = {k: Counter() for k in ("selection_calls_by_depth", "expanded_nodes_by_depth", "nn_evaluations_by_depth")}
-    engine = Counter()
+    engine_calls = Counter()
+    engine_times = Counter()
     for row in rows:
         for key in depths: depths[key].update({str(k): v for k, v in row[key].items()})
-        engine.update({k: row["engine_profile"][k] for k in ("has_path_calls", "blocked_calls")})
+        engine_calls.update({
+            k: row["engine_profile"][k]
+            for k in ("has_path_calls", "blocked_calls")
+        })
+        engine_times.update({
+            k: row["engine_profile"][k]
+            for k in ("has_path_time", "blocked_time")
+        })
     out["depth_totals"] = {k: dict(v) for k, v in depths.items()}
-    out["engine_call_totals"] = dict(engine)
+    out["engine_call_totals"] = dict(engine_calls)
+    out["engine_time_totals_seconds"] = dict(engine_times)
     out["total_search_seconds"] = sum(r["search_seconds"] for r in rows)
     out["total_nn_evaluations"] = sum(r["nn_evaluations"] for r in rows)
+    out["nn_evaluations_per_second"] = (
+        out["total_nn_evaluations"] / out["total_search_seconds"]
+        if out["total_search_seconds"] > 0 else 0.0
+    )
     return out
 
 def main():
