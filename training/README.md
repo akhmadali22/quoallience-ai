@@ -1066,10 +1066,10 @@ GitHub commit; run it locally with the exact checkpoint and source files above.
 
 ## Manual game data collection
 
-To play the neural AI in a terminal, run `python -m training.play_manual --checkpoint models/checkpoints/neural_v1.pt`.
-For the full controls and data workflow, see
-[`MANUAL_GAME_DATA.md`](MANUAL_GAME_DATA.md). The UI-independent recorder
-persists in-progress games, then converts finalized games into separate
-value-only and policy-target JSONL files. Value-only validation splits by
-`game_id` when available; human policy actions are imitation labels, not
-verified optimal actions.
+Play against Neural MCTS through the existing Vue frontend and FastAPI backend.
+The terminal interface remains available only as an optional headless fallback.
+For the complete setup, recording behavior, conversion commands, and training
+cautions, see [MANUAL_GAME_DATA.md](MANUAL_GAME_DATA.md). The recorder keeps
+raw games separate from value-only and policy-target JSONL files. Value-only
+validation splits by `game_id` when available; human policy actions are
+imitation labels, not verified optimal actions.
