@@ -102,7 +102,7 @@ def play_game(
         category_exploration=0.0,
         repetition_penalty=0.0,
         pawn_progress_bonus=0.0,
-        progressive_widening=False,
+        progressive_widening=args.progressive_widening,
         wall_distance_weight=0.0,
         wall_route_weight=0.0,
         randomize_selection_ties=False,
@@ -212,8 +212,13 @@ def summarize(games: list[dict]) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
-    parser.add_argument("--budget", type=int, choices=(32, 128, 256), required=True)
+    parser.add_argument("--budget", type=int, choices=(32, 64, 128, 256), required=True)
     parser.add_argument("--label", default="candidate")
+    parser.add_argument(
+        "--progressive-widening",
+        action="store_true",
+        help="Enable the production progressive-widening configuration.",
+    )
     parser.add_argument("--pairs", type=int, default=4)
     parser.add_argument("--seed", type=int, default=20261119)
     parser.add_argument("--max-plies", type=int, default=200)
@@ -289,7 +294,7 @@ def main() -> int:
             "c_puct": 1.5,
             "temperature": 0.0,
             "root_noise": False,
-            "progressive_widening": False,
+            "progressive_widening": args.progressive_widening,
             "category_exploration": 0.0,
             "repetition_penalty": 0.0,
             "pawn_progress_bonus": 0.0,
