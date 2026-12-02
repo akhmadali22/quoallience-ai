@@ -6,6 +6,8 @@ samples. No model, MCTS, or engine behavior is changed.
 
 ## Files
 
+- `pending/<game_id>.json`: atomically updated snapshot of an in-progress game,
+  rewritten after every move so an interrupted session is not silently lost.
 - `games.jsonl`: one raw record per finalized game, including every pre-action
   state, complete legal-action mask, selected action, actor source, and result.
 - `value_replay.jsonl`: all positions from completed games, labeled from the
@@ -16,7 +18,9 @@ samples. No model, MCTS, or engine behavior is changed.
   are marked `recorded_search_distribution`.
 
 Aborted games remain in `games.jsonl` for analysis but do not produce training
-samples. A draw must be explicitly finalized as a draw. Reaching a move limit
+samples. If the application exits unexpectedly, the latest in-progress snapshot
+remains under `pending/`; it is preserved for recovery but is not converted into
+training data automatically. A draw must be explicitly finalized as a draw. Reaching a move limit
 or closing the application must not silently become a draw.
 
 ## Recording API
