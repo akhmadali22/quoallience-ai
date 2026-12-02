@@ -1038,7 +1038,8 @@ GitHub commit; run it locally with the exact checkpoint and source files above.
 
 ## Manual game data collection
 
-For direct human-vs-AI or human-vs-human games, see
+To play the neural AI in a terminal, run `python -m training.play_manual --checkpoint models/checkpoints/neural_v1.pt`.
+For the full controls and data workflow, see
 [`MANUAL_GAME_DATA.md`](MANUAL_GAME_DATA.md). The UI-independent recorder
 persists in-progress games, then converts finalized games into separate
 value-only and policy-target JSONL files. Value-only validation splits by
