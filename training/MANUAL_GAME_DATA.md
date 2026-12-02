@@ -1,8 +1,8 @@
 # Manual Quoridor game data collection
 
-This workflow records human-vs-AI or human-vs-human games before self-play is
-ready. It deliberately keeps raw game records separate from derived training
-samples. No model, MCTS, or engine behavior is changed.
+This workflow records human-vs-Neural-MCTS games through the existing Vue frontend
+and FastAPI backend. It deliberately keeps raw game records separate from
+derived training samples. No model, MCTS, or engine behavior is changed.
 
 ## Files
 
@@ -23,31 +23,35 @@ remains under `pending/`; it is preserved for recovery but is not converted into
 training data automatically. A draw must be explicitly finalized as a draw. Reaching a move limit
 or closing the application must not silently become a draw.
 
-## Play against the neural AI from a terminal
+## Play against Neural MCTS in the Vue frontend
 
-A minimal playable terminal interface is included. It uses the existing engine,
-checkpoint loader, and MCTS, and records both human moves and the AI's actual
-MCTS visit distribution.
+The primary manual-play interface is the existing Vue game screen. FastAPI
+uses the neural checkpoint and MCTS for AI turns, and records every human and
+AI action through `ManualGameRecorder`. The frontend simulation selector is
+passed to the backend when a new game is created.
+
+Configure the backend before starting it:
 
 ```bash
-python -m training.play_manual \\
-    --checkpoint models/checkpoints/neural_v1.pt \\
-    --human-player 0 \\
-    --simulations 64 \\
-    --output-dir data/manual_games/session_001
+export QUORIDOR_NEURAL_CHECKPOINT=models/checkpoints/neural_v1.pt
+export QUORIDOR_NEURAL_DEVICE=cpu
+export QUORIDOR_MANUAL_DATA_DIR=data/manual_games/web
 ```
 
-Controls:
+Start the existing FastAPI backend using the project usual command, then open
+the Vue frontend and start a new game. Choose 32, 64, 128, or 256 simulations
+in the game controls. The default is 64. Player A (0) starts at the bottom and
+moves toward row 0; Player B (1) starts at the top and moves toward row 8.
 
-- `m x y`: move pawn to square (x,y), coordinates 0..8.
-- `h x y`: place horizontal wall, coordinates 0..7.
-- `v x y`: place vertical wall, coordinates 0..7.
-- `q`: abort and preserve the game as aborted.
+Starting another game or deleting an unfinished game finalizes the previous
+match as `aborted`. Completed matches are finalized with the engine-reported
+winner. An interrupted backend process leaves the last atomic snapshot under
+`pending/`; it is not silently treated as a draw.
 
-Player A (0) starts at the bottom and moves toward row 0. Player B (1) starts
-at the top and moves toward row 8. Use `--human-player 1` to play as B.
-The default maximum ply limit is 200; hitting it records an aborted game, not
-a draw. Change it with `--max-plies` if needed.
+## Optional terminal fallback
+
+The `training.play_manual` command remains available for headless debugging,
+but it is no longer the primary manual-play interface.
 
 ## Recording API
 
@@ -121,6 +125,6 @@ duplicate game IDs and malformed result metadata.
 6. Collect multiple games with varied seats, opponents, and openings. One game
    is a recording smoke test, not a useful training corpus.
 
-The terminal interface provides a first end-to-end manual-play route. It does not
-modify the model or start training. A graphical UI can later use the same
-recorder API.
+The Vue/FastAPI integration is the primary end-to-end manual-play route. The
+terminal interface remains an optional fallback. Recording does not modify the
+model or start training.
