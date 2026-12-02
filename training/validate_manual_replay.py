@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 from quoridor.neural_ai.encoder import ACTION_SIZE, INPUT_CHANNELS
@@ -79,16 +80,18 @@ def main() -> int:
                 policy = row.get("policy")
                 if not isinstance(mask, list) or not mask:
                     raise ValueError(f"policy sample {i}: empty policy_mask")
+                if any(not isinstance(a, int) or not 0 <= a < ACTION_SIZE for a in mask):
+                    raise ValueError(f"policy sample {i}: invalid action in policy_mask")
                 if not isinstance(policy, dict) or not policy:
                     raise ValueError(f"policy sample {i}: empty policy")
                 mass = 0.0
                 for action, probability in policy.items():
                     idx = int(action)
                     p = float(probability)
-                    if idx not in mask or not 0 <= idx < ACTION_SIZE or p < 0:
+                    if idx not in mask or not 0 <= idx < ACTION_SIZE or not math.isfinite(p) or p < 0:
                         raise ValueError(f"policy sample {i}: invalid target action/probability")
                     mass += p
-                if abs(mass - 1.0) > 1e-5:
+                if not math.isfinite(mass) or abs(mass - 1.0) > 1e-5:
                     raise ValueError(f"policy sample {i}: target mass is {mass}, expected 1")
 
     print(
