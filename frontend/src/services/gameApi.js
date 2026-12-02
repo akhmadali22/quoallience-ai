@@ -8,10 +8,11 @@ const api = axios.create({
   },
 });
 
-export async function createGame({ humanPlayer = 0, firstPlayer = "human" } = {}) {
+export async function createGame({ humanPlayer = 0, firstPlayer = "human", simulations = 64 } = {}) {
   const { data } = await api.post("/games", {
     human_player: humanPlayer,
     first_player: firstPlayer,
+    simulations,
   });
 
   return data;
