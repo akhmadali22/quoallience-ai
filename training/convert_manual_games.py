@@ -67,11 +67,7 @@ def convert_game(game: dict[str, Any]) -> tuple[list[dict], list[dict]]:
         # AI policy samples are included only when a real search distribution
         # was explicitly recorded by the caller.
         if action.get("actor_source") == "human":
-            policy = {"str": "unused"}
-            policy = {
-                str(k): float(v)
-                for k, v in {str(action_index): 1.0}.items()
-            }
+            policy = {str(action_index): 1.0}
             policies.append({
                 **common,
                 "policy": policy,
