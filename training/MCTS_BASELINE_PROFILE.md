@@ -19,13 +19,25 @@ Output:
 data/diagnostics/mcts_baseline_profile/run_001/summary.json
 
 ## Konfigurasi yang dipertahankan
+Ini adalah baseline observasional dari konfigurasi MCTS saat ini, bukan baseline
+PUCT klasik dengan seluruh aksi legal langsung aktif. Progressive widening memang
+bagian dari konfigurasi yang sedang diprofilkan.
+
 - 64 simulasi, c_puct=1.5.
+- PUCT menggunakan prior jaringan dan Q hasil backup; category exploration dan
+  seluruh adjustment eksperimental disetel nol/nonaktif.
 - Progressive widening aktif.
 - Semua aksi pion legal langsung aktif.
 - 8 kandidat tembok awal.
 - Widening coefficient 2.0 dan exponent 0.5.
 - Root Dirichlet noise nonaktif.
-- Seluruh penyesuaian eksperimental lain nonaktif.
+- Category-balanced prior, root category prior mix, opening-goal prior,
+  repetition avoidance, repetition penalty, pawn progress bonus, wall-distance
+  dan wall-route ranking nonaktif.
+- Randomisasi tie selection nonaktif.
+- Skrip memvalidasi kontrak statistik MCTS dan menghentikan audit jika nama metrik
+  berubah atau jumlah simulasi tidak sesuai, agar perubahan API tidak diam-diam
+  menghasilkan laporan berisi angka nol.
 
 ## Metrik
 - Aksi legal root, aksi aktif, dan tembok yang masih pending.
