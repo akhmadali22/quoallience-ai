@@ -71,6 +71,34 @@ Only promote a candidate after it beats the incumbent and the heuristic baseline
 over paired seats and varied seeds. The current evaluation script is a first
 functional gate, not a full Elo system or a significance test.
 
+## Manual games through the Vue frontend
+
+The existing FastAPI game API can run the Neural MCTS opponent and collect
+human-vs-AI games without a terminal game UI. Configure the checkpoint and
+recording directory before starting the backend:
+
+```bash
+export QUORIDOR_NEURAL_CHECKPOINT=models/checkpoints/neural_v1.pt
+export QUORIDOR_NEURAL_DEVICE=cpu
+export QUORIDOR_MANUAL_DATA_DIR=data/manual_games/web
+```
+
+The Vue game controls pass the simulation budget (32/64/128/256) to the API.
+Every human move is recorded as an imitation action; every AI move records its
+MCTS visit distribution and admitted-action mask. Completed games produce raw
+records in `games.jsonl`; unfinished games are retained as aborted or pending,
+never mislabeled as draws.
+
+Convert and validate collected games:
+
+```bash
+python -m training.convert_manual_games data/manual_games/web/games.jsonl
+python -m training.validate_manual_replay data/manual_games/web
+```
+
+See [MANUAL_GAME_DATA.md](MANUAL_GAME_DATA.md) for the recording contract and
+training cautions. Collection does not automatically start training.
+
 ## Representation
 
 - Input: 10 perspective-relative 9x9 planes (own/opponent pawn, both goal rows,
