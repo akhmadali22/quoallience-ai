@@ -38,8 +38,7 @@ export QUORIDOR_NEURAL_DEVICE=cpu
 export QUORIDOR_MANUAL_DATA_DIR=data/manual_games/web
 ```
 
-Start the existing FastAPI backend using the project usual command, then open
-the Vue frontend and start a new game. Choose 32, 64, 128, or 256 simulations
+From the repository root, start the FastAPI backend with `uvicorn backend.main:app --reload --port 8000`. In another terminal, run `cd frontend && npm run dev`, then open the Vue frontend and start a new game. Choose 32, 64, 128, or 256 simulations
 in the game controls. The default is 64. Player A (0) starts at the bottom and
 moves toward row 0; Player B (1) starts at the top and moves toward row 8.
 
@@ -55,8 +54,8 @@ but it is no longer the primary manual-play interface.
 
 ## Recording API
 
-The recorder is UI-independent. The existing manual-play interface can call it
-at the point where a legal action has been selected:
+The recorder is UI-independent. The backend game service calls it after a legal
+action has been selected:
 
 ```python
 from training.manual_game_recorder import ManualGameRecorder
@@ -98,8 +97,8 @@ before applying the move.
 After one or more games have been finalized:
 
 ```bash
-python -m training.convert_manual_games data/manual_games/session_001/games.jsonl
-python -m training.validate_manual_replay data/manual_games/session_001
+python -m training.convert_manual_games data/manual_games/web/games.jsonl
+python -m training.validate_manual_replay data/manual_games/web
 ```
 
 The converter writes the two replay files beside `games.jsonl`. It rejects
