@@ -48,6 +48,7 @@ recorder.record_action(action_index, actor_source="human", actor_name="Human")
 #     actor_source="ai",
 #     actor_name="Neural AI",
 #     policy_target={40: 0.7, 41: 0.3},
+#     policy_mask=search_stats["root_policy_mask"],
 # )
 
 # Once the engine reports a winner:
@@ -82,8 +83,9 @@ duplicate game IDs and malformed result metadata.
    the best action". Do not mix weak human actions into policy training as if
    they were MCTS-quality targets.
 3. AI moves enter policy replay only if a real search distribution was supplied
-   to the recorder. A selected AI action alone is not treated as a policy
-   distribution.
+   to the recorder. Pass the MCTS admitted-action mask as `policy_mask` when
+   progressive widening is active; do not substitute all legal actions. A
+   selected AI action alone is not treated as a policy distribution.
 4. The value-only trainer now groups validation by `game_id` when every sample
    has one, preventing positions from the same trajectory from leaking across
    train/validation. If `game_id` is missing, it warns and falls back to a row
