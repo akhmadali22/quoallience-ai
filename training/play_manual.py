@@ -7,7 +7,6 @@ from pathlib import Path
 
 from quoridor.engine import GameState, Wall
 from quoridor.neural_ai.encoder import (
-    apply_action_index,
     decode_action,
     encode_action,
     legal_action_indices,
