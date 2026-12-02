@@ -36,7 +36,28 @@ def profile(mcts, item):
     visits = mcts.search(item["state"], add_root_noise=False)
     elapsed = time.perf_counter() - start
     s = mcts.last_search_stats
-    actions = list(s.get("root_action_stats", {}).values())
+
+    required_stats = {
+        "simulations", "expanded_nodes", "nn_evaluations", "terminal_nodes",
+        "selection_calls_by_depth", "expanded_nodes_by_depth",
+        "nn_evaluations_by_depth", "max_leaf_depth", "average_leaf_depth",
+        "root_network_prior_entropy", "root_visit_entropy",
+        "root_pawn_visit_ratio", "root_wall_visit_ratio",
+        "root_legal_actions", "root_active_actions",
+        "root_active_pawn_actions", "root_active_wall_actions",
+        "root_pending_wall_actions", "root_action_stats",
+    }
+    missing = sorted(required_stats - s.keys())
+    if missing:
+        raise RuntimeError(f"MCTS profiling stats contract changed; missing: {missing}")
+    if s["simulations"] != mcts.simulations:
+        raise RuntimeError(
+            f"Expected {mcts.simulations} simulations, got {s['simulations']}"
+        )
+    if sum(visits.values()) and abs(sum(visits.values()) - 1.0) > 1e-6:
+        raise RuntimeError("MCTS root visit policy does not sum to 1")
+
+    actions = list(s["root_action_stats"].values())
     pawn = [a for a in actions if a.get("category") == "pawn"]
     wall = [a for a in actions if a.get("category") == "wall"]
     return {
@@ -108,10 +129,30 @@ def main():
     corpus = make_positions(a.seed, a.positions, a.max_ply)
     if len(corpus) < 2: p.error("could not generate at least two non-terminal positions")
     # Exclude first-use framework overhead from measurements.
-    MCTS(model, simulations=min(a.simulations, 8), device=a.device).search(GameState.initial())
-    mcts = MCTS(model, simulations=a.simulations, device=a.device,
-                progressive_widening=True, initial_wall_candidates=8,
-                widening_coefficient=2.0, widening_exponent=.5)
+    MCTS(
+        model, simulations=min(a.simulations, 8), c_puct=1.5,
+        device=a.device, randomize_selection_ties=False,
+        progressive_widening=True, initial_wall_candidates=8,
+        category_balanced_prior=False, root_category_prior_mix=0.0,
+        opening_goal_directed_prior=False,
+        avoid_recent_state_repetition=False,
+        widening_coefficient=2.0, widening_exponent=0.5,
+        category_exploration=0.0, repetition_penalty=0.0,
+        pawn_progress_bonus=0.0, wall_distance_weight=0.0,
+        wall_route_weight=0.0,
+    ).search(GameState.initial())
+    mcts = MCTS(
+        model, simulations=a.simulations, c_puct=1.5,
+        device=a.device, randomize_selection_ties=False,
+        progressive_widening=True, initial_wall_candidates=8,
+        category_balanced_prior=False, root_category_prior_mix=0.0,
+        opening_goal_directed_prior=False,
+        avoid_recent_state_repetition=False,
+        widening_coefficient=2.0, widening_exponent=0.5,
+        category_exploration=0.0, repetition_penalty=0.0,
+        pawn_progress_bonus=0.0, wall_distance_weight=0.0,
+        wall_route_weight=0.0,
+    )
     rows = [profile(mcts, item) for item in corpus]
     output = Path(a.output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -120,7 +161,7 @@ def main():
         "checkpoint": a.checkpoint, "device": a.device, "torch_version": torch.__version__,
         "torch_num_threads": torch.get_num_threads(),
         "configuration": {"simulations": a.simulations, "positions": a.positions,
-            "seed": a.seed, "max_ply": a.max_ply, "c_puct": 1.5,
+            "seed": a.seed, "max_ply": a.max_ply, "c_puct": mcts.c_puct,
             "progressive_widening": True, "initial_wall_candidates": 8,
             "widening_coefficient": 2.0, "widening_exponent": .5,
             "root_noise": False, "category_exploration": 0.0,
