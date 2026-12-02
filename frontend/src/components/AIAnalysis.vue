@@ -12,42 +12,45 @@ const statistics = computed(() => props.analysis?.statistics ?? {})
 
 const metrics = computed(() => [
     {
-        label: 'Kedalaman',
-        value: props.analysis?.depth ?? '-',
+        label: 'Simulasi',
+        value: statistics.value.simulations ?? '-',
     },
     {
-        label: 'Waktu pencarian',
-        value:
-            props.analysis?.elapsed_ms !== undefined
-                ? `${props.analysis.elapsed_ms} ms`
-                : '-',
+        label: 'Neural network evaluations',
+        value: statistics.value.nn_evaluations ?? '-',
     },
     {
-        label: 'Nodes',
+        label: 'Node tercakup',
         value: props.analysis?.nodes ?? '-',
     },
     {
-        label: 'Alpha-beta cutoffs',
-        value: statistics.value.alpha_beta_cutoffs ?? '-',
+        label: 'Kedalaman maksimum',
+        value: props.analysis?.depth ?? '-',
     },
     {
-        label: 'Transposition table',
-        value: statistics.value.transposition_table_entries ?? '-',
+        label: 'Action aktif / legal',
+        value: statistics.value.root_active_actions !== undefined
+            ? `${statistics.value.root_active_actions} / ${statistics.value.root_legal_actions}`
+            : '-',
     },
     {
-        label: 'Distance cache hits',
-        value: statistics.value.distance_cache_hits ?? '-',
+        label: 'Kunjungan pawn / wall',
+        value: statistics.value.root_pawn_visits !== undefined
+            ? `${statistics.value.root_pawn_visits} / ${statistics.value.root_wall_visits}`
+            : '-',
     },
     {
-        label: 'Evaluation cache hits',
-        value: statistics.value.evaluation_cache_hits ?? '-',
+        label: 'Waktu pencarian',
+        value: props.analysis?.elapsed_ms !== undefined
+            ? `${props.analysis.elapsed_ms.toFixed(1)} ms`
+            : '-',
     },
 ])
 </script>
 
 <template>
     <section class="analysis-panel">
-        <h2>Analisis AI</h2>
+        <h2>Analisis Neural MCTS</h2>
 
         <div v-if="!analysis" class="empty-state">
             Statistik pencarian akan muncul setelah AI bergerak.
@@ -55,7 +58,7 @@ const metrics = computed(() => [
 
         <template v-else>
             <div class="score-card">
-                <span>Skor evaluasi</span>
+                <span>Prediksi value (perspektif pemain yang bergerak)</span>
                 <strong>{{ analysis.score }}</strong>
             </div>
 
