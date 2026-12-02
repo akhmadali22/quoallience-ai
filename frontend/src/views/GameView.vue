@@ -6,6 +6,7 @@ import {
     makeAIMove,
     getMoveHistory,
     placeWall,
+    deleteGame,
 } from '../services/gameApi'
 
 import QuoridorBoard from '../components/QuoridorBoard.vue'
@@ -76,6 +77,11 @@ async function startGame(options = {}) {
     history.value = []
 
     try {
+        // Finalize the previous unfinished match as aborted before replacing it.
+        if (game.value?.game_id) {
+            await deleteGame(game.value.game_id)
+        }
+        game.value = null
         game.value = await createGame(options)
 
         // Jika AI menjadi pemain pertama, jalankan langkah AI.
