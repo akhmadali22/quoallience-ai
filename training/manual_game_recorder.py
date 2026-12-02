@@ -6,6 +6,7 @@ positions. It does not assign training labels until the game is finalized.
 from __future__ import annotations
 
 import json
+import math
 import os
 import uuid
 from datetime import datetime, timezone
@@ -98,9 +99,9 @@ class ManualGameRecorder:
         }
         if policy_target is not None:
             normalized = {str(int(k)): float(v) for k, v in policy_target.items()}
-            if any(v < 0 for v in normalized.values()):
-                raise ValueError("policy_target probabilities must be non-negative")
-            if not normalized or sum(normalized.values()) <= 0:
+            if any(not math.isfinite(v) or v < 0 for v in normalized.values()):
+                raise ValueError("policy_target probabilities must be finite and non-negative")
+            if not normalized or not math.isfinite(sum(normalized.values())) or sum(normalized.values()) <= 0:
                 raise ValueError("policy_target must have positive probability mass")
             if any(int(k) not in legal for k in normalized):
                 raise ValueError("policy_target contains an illegal action")
