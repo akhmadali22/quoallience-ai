@@ -79,6 +79,7 @@ class ManualGameRecorder:
         actor_source: str = "human",
         actor_name: str | None = None,
         policy_target: dict[str, float] | None = None,
+        policy_mask: list[int] | None = None,
     ) -> GameState:
         """Record one legal action, then advance the internal game state.
 
@@ -123,7 +124,12 @@ class ManualGameRecorder:
             "action": action_data,
             "next_state_dict": next_state.to_dict(),
         }
+        if policy_mask is not None and policy_target is None:
+            raise ValueError("policy_mask requires a policy_target")
         if policy_target is not None:
+            target_mask = legal if policy_mask is None else sorted(set(int(a) for a in policy_mask))
+            if not target_mask or any(a not in legal for a in target_mask):
+                raise ValueError("policy_mask must be a non-empty subset of legal actions")
             normalized = {str(int(k)): float(v) for k, v in policy_target.items()}
             if any(not math.isfinite(v) or v < 0 for v in normalized.values()):
                 raise ValueError("policy_target probabilities must be finite and non-negative")
@@ -132,7 +138,10 @@ class ManualGameRecorder:
             if any(int(k) not in legal for k in normalized):
                 raise ValueError("policy_target contains an illegal action")
             total = sum(normalized.values())
+            if any(int(k) not in target_mask for k in normalized):
+                raise ValueError("policy_target contains an action outside policy_mask")
             record["policy_target"] = {k: v / total for k, v in normalized.items()}
+            record["policy_target_mask"] = target_mask
 
         self.actions.append(record)
         self.state = next_state
