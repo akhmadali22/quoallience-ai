@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 class NewGameRequest(BaseModel):
     human_player: Literal[0, 1] = 0
     first_player: Literal["human", "ai"] = "human"
+    simulations: int = Field(default=64, ge=1, le=4096)
 
 class MoveRequest(BaseModel):
     destination: tuple[int, int]
