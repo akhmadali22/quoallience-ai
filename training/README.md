@@ -97,8 +97,9 @@ python -m training.validate_manual_replay data/manual_games/web
 python -m training.audit_manual_game_integrity data/manual_games/web
 ```
 
-For multiple independent collection directories, pass each directory to the
-integrity audit. It reconstructs every transition through the engine, verifies
+Run the converter for every collection directory first. For multiple
+independent directories, then pass each directory to the integrity audit. It
+reconstructs every transition through the engine, verifies
 legal-action masks and replay labels, and reports repeated positions shared
 across games. It is read-only and does not train a model.
 
