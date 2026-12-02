@@ -1,0 +1,2247 @@
+{
+  "candidate": {
+    "actions": [
+      {
+        "action": {
+          "destination": [
+            2,
+            2
+          ],
+          "kind": "move"
+        },
+        "action_index": 20,
+        "actor_player": 0,
+        "child_task": "14f357603d2490d07791cbb543b4abacf61e1ba741406bb2c1dfb51102e5b70e:action:20:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.006982890889048576,
+        "child_value_side_to_move": 0.006982890889048576,
+        "child_winner": null,
+        "divergence_ply": 24,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.06294667720794678,
+        "state_fingerprint": "14f357603d2490d07791cbb543b4abacf61e1ba741406bb2c1dfb51102e5b70e",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 6,
+          "positive": 6
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 78,
+          "positive": 72
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            3,
+            3
+          ],
+          "kind": "move"
+        },
+        "action_index": 30,
+        "actor_player": 0,
+        "child_task": "14f357603d2490d07791cbb543b4abacf61e1ba741406bb2c1dfb51102e5b70e:action:30:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.022234901785850525,
+        "child_value_side_to_move": -0.022234901785850525,
+        "child_winner": null,
+        "divergence_ply": 24,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.06294667720794678,
+        "state_fingerprint": "14f357603d2490d07791cbb543b4abacf61e1ba741406bb2c1dfb51102e5b70e",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 25,
+          "positive": 25
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 300,
+          "positive": 325
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            5,
+            7
+          ],
+          "kind": "move"
+        },
+        "action_index": 68,
+        "actor_player": 1,
+        "child_task": "58095a3964984ac98ef2e70f271034afd9664c754df1ac6000db04605b835679:action:68:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.10681964457035065,
+        "child_value_side_to_move": -0.10681964457035065,
+        "child_winner": null,
+        "divergence_ply": 21,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.13012245297431946,
+        "state_fingerprint": "58095a3964984ac98ef2e70f271034afd9664c754df1ac6000db04605b835679",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 11,
+          "positive": 11
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "V",
+          "x": 0,
+          "y": 2
+        },
+        "action_index": 161,
+        "actor_player": 1,
+        "child_task": "58095a3964984ac98ef2e70f271034afd9664c754df1ac6000db04605b835679:action:161:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.22357527911663055,
+        "child_value_side_to_move": -0.22357527911663055,
+        "child_winner": null,
+        "divergence_ply": 21,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.13012245297431946,
+        "state_fingerprint": "58095a3964984ac98ef2e70f271034afd9664c754df1ac6000db04605b835679",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 11,
+          "positive": 11
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            6,
+            7
+          ],
+          "kind": "move"
+        },
+        "action_index": 69,
+        "actor_player": 1,
+        "child_task": "599d9ec08e57b184d699c458e57e95a8fc7664b8058981dbfa6ec72f182370fc:action:69:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.13461996614933014,
+        "child_value_side_to_move": 0.13461996614933014,
+        "child_winner": null,
+        "divergence_ply": 23,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.008291196078062057,
+        "state_fingerprint": "599d9ec08e57b184d699c458e57e95a8fc7664b8058981dbfa6ec72f182370fc",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 12,
+          "positive": 12
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "H",
+          "x": 5,
+          "y": 0
+        },
+        "action_index": 86,
+        "actor_player": 1,
+        "child_task": "599d9ec08e57b184d699c458e57e95a8fc7664b8058981dbfa6ec72f182370fc:action:86:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.06294667720794678,
+        "child_value_side_to_move": 0.06294667720794678,
+        "child_winner": null,
+        "divergence_ply": 23,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.008291196078062057,
+        "state_fingerprint": "599d9ec08e57b184d699c458e57e95a8fc7664b8058981dbfa6ec72f182370fc",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 18,
+          "positive": 18
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 216,
+          "positive": 216
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            3,
+            2
+          ],
+          "kind": "move"
+        },
+        "action_index": 21,
+        "actor_player": 0,
+        "child_task": "649f72f062542052c46f469ac375504ed6e0a96b23ed26a57a6c1fc20bdf62d3:action:21:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.07431074231863022,
+        "child_value_side_to_move": -0.07431074231863022,
+        "child_winner": null,
+        "divergence_ply": 16,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.14296996593475342,
+        "state_fingerprint": "649f72f062542052c46f469ac375504ed6e0a96b23ed26a57a6c1fc20bdf62d3",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 27,
+          "positive": 27
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 216,
+          "positive": 243
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            5,
+            2
+          ],
+          "kind": "move"
+        },
+        "action_index": 23,
+        "actor_player": 0,
+        "child_task": "649f72f062542052c46f469ac375504ed6e0a96b23ed26a57a6c1fc20bdf62d3:action:23:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.0955875888466835,
+        "child_value_side_to_move": -0.0955875888466835,
+        "child_winner": null,
+        "divergence_ply": 16,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.14296996593475342,
+        "state_fingerprint": "649f72f062542052c46f469ac375504ed6e0a96b23ed26a57a6c1fc20bdf62d3",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 9,
+          "positive": 8
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            1,
+            1
+          ],
+          "kind": "move"
+        },
+        "action_index": 10,
+        "actor_player": 0,
+        "child_task": "6b84e461f801065fdb5d6f73179d811e1ff3f952b27de55742a919d847d451dc:action:10:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.049799177795648575,
+        "child_value_side_to_move": -0.049799177795648575,
+        "child_winner": null,
+        "divergence_ply": 44,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.09723138064146042,
+        "state_fingerprint": "6b84e461f801065fdb5d6f73179d811e1ff3f952b27de55742a919d847d451dc",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 23,
+          "positive": 22
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            3,
+            1
+          ],
+          "kind": "move"
+        },
+        "action_index": 12,
+        "actor_player": 0,
+        "child_task": "6b84e461f801065fdb5d6f73179d811e1ff3f952b27de55742a919d847d451dc:action:12:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.14245378971099854,
+        "child_value_side_to_move": -0.14245378971099854,
+        "child_winner": null,
+        "divergence_ply": 44,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.09723138064146042,
+        "state_fingerprint": "6b84e461f801065fdb5d6f73179d811e1ff3f952b27de55742a919d847d451dc",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 19,
+          "positive": 19
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 418,
+          "positive": 437
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            3,
+            5
+          ],
+          "kind": "move"
+        },
+        "action_index": 48,
+        "actor_player": 1,
+        "child_task": "713d82f0e19be40e32d08ba2dff4808f5934ec0b1c6879382f775a0fa67974c6:action:48:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.540040910243988,
+        "child_value_side_to_move": 0.540040910243988,
+        "child_winner": null,
+        "divergence_ply": 39,
+        "opponent_has_immediate_winning_reply": true,
+        "opponent_immediate_winning_replies": [
+          4
+        ],
+        "root_value_side_to_move": -0.32780811190605164,
+        "state_fingerprint": "713d82f0e19be40e32d08ba2dff4808f5934ec0b1c6879382f775a0fa67974c6",
+        "tactical_class": "opponent_has_immediate_winning_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 2,
+          "positive": 2
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 40,
+          "positive": 40
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "H",
+          "x": 3,
+          "y": 0
+        },
+        "action_index": 84,
+        "actor_player": 1,
+        "child_task": "713d82f0e19be40e32d08ba2dff4808f5934ec0b1c6879382f775a0fa67974c6:action:84:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.34241876006126404,
+        "child_value_side_to_move": 0.34241876006126404,
+        "child_winner": null,
+        "divergence_ply": 39,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.32780811190605164,
+        "state_fingerprint": "713d82f0e19be40e32d08ba2dff4808f5934ec0b1c6879382f775a0fa67974c6",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 7,
+          "positive": 7
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 140,
+          "positive": 140
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            1,
+            2
+          ],
+          "kind": "move"
+        },
+        "action_index": 19,
+        "actor_player": 0,
+        "child_task": "9c4a3fb03a2c0d7e748234f50eeb5a5119d5c5346362158884357df4a3f0bfb7:action:19:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.13012245297431946,
+        "child_value_side_to_move": 0.13012245297431946,
+        "child_winner": null,
+        "divergence_ply": 20,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.1291806548833847,
+        "state_fingerprint": "9c4a3fb03a2c0d7e748234f50eeb5a5119d5c5346362158884357df4a3f0bfb7",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 2,
+          "positive": 2
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 21,
+          "positive": 21
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "H",
+          "x": 6,
+          "y": 7
+        },
+        "action_index": 143,
+        "actor_player": 0,
+        "child_task": "9c4a3fb03a2c0d7e748234f50eeb5a5119d5c5346362158884357df4a3f0bfb7:action:143:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.056086257100105286,
+        "child_value_side_to_move": -0.056086257100105286,
+        "child_winner": null,
+        "divergence_ply": 20,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.1291806548833847,
+        "state_fingerprint": "9c4a3fb03a2c0d7e748234f50eeb5a5119d5c5346362158884357df4a3f0bfb7",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 46,
+          "positive": 46
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 480,
+          "positive": 486
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            1,
+            2
+          ],
+          "kind": "move"
+        },
+        "action_index": 19,
+        "actor_player": 0,
+        "child_task": "a7af793e2c3b9b4d09b25fc0619306be56d12cf5a9445028518d87db354247c1:action:19:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.08699682354927063,
+        "child_value_side_to_move": 0.08699682354927063,
+        "child_winner": null,
+        "divergence_ply": 22,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.1890871822834015,
+        "state_fingerprint": "a7af793e2c3b9b4d09b25fc0619306be56d12cf5a9445028518d87db354247c1",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 2,
+          "positive": 2
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 24,
+          "positive": 22
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            3,
+            2
+          ],
+          "kind": "move"
+        },
+        "action_index": 21,
+        "actor_player": 0,
+        "child_task": "a7af793e2c3b9b4d09b25fc0619306be56d12cf5a9445028518d87db354247c1:action:21:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.008291196078062057,
+        "child_value_side_to_move": 0.008291196078062057,
+        "child_winner": null,
+        "divergence_ply": 22,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.1890871822834015,
+        "state_fingerprint": "a7af793e2c3b9b4d09b25fc0619306be56d12cf5a9445028518d87db354247c1",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 26,
+          "positive": 26
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 286,
+          "positive": 312
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            4,
+            5
+          ],
+          "kind": "move"
+        },
+        "action_index": 49,
+        "actor_player": 1,
+        "child_task": "ab0b7d6f4890ebb8cdee758caca41a12aac7b93c36d25e16d636febeca37d5d9:action:49:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.45920541882514954,
+        "child_value_side_to_move": 0.45920541882514954,
+        "child_winner": null,
+        "divergence_ply": 37,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.25405153632164,
+        "state_fingerprint": "ab0b7d6f4890ebb8cdee758caca41a12aac7b93c36d25e16d636febeca37d5d9",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 21,
+          "positive": 21
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 399,
+          "positive": 399
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            5,
+            6
+          ],
+          "kind": "move"
+        },
+        "action_index": 59,
+        "actor_player": 1,
+        "child_task": "ab0b7d6f4890ebb8cdee758caca41a12aac7b93c36d25e16d636febeca37d5d9:action:59:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.40878620743751526,
+        "child_value_side_to_move": 0.40878620743751526,
+        "child_winner": null,
+        "divergence_ply": 37,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.25405153632164,
+        "state_fingerprint": "ab0b7d6f4890ebb8cdee758caca41a12aac7b93c36d25e16d636febeca37d5d9",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 5,
+          "positive": 5
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 95,
+          "positive": 95
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            2,
+            7
+          ],
+          "kind": "move"
+        },
+        "action_index": 65,
+        "actor_player": 1,
+        "child_task": "aee39179eb03072e2752021334d71da4a3d1f89abd232cb4881159852d2c09a0:action:65:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.31319600343704224,
+        "child_value_side_to_move": 0.31319600343704224,
+        "child_winner": null,
+        "divergence_ply": 15,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.2048780769109726,
+        "state_fingerprint": "aee39179eb03072e2752021334d71da4a3d1f89abd232cb4881159852d2c09a0",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 8,
+          "positive": 8
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "H",
+          "x": 3,
+          "y": 1
+        },
+        "action_index": 92,
+        "actor_player": 1,
+        "child_task": "aee39179eb03072e2752021334d71da4a3d1f89abd232cb4881159852d2c09a0:action:92:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.14296996593475342,
+        "child_value_side_to_move": 0.14296996593475342,
+        "child_winner": null,
+        "divergence_ply": 15,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.2048780769109726,
+        "state_fingerprint": "aee39179eb03072e2752021334d71da4a3d1f89abd232cb4881159852d2c09a0",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 22,
+          "positive": 22
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 176,
+          "positive": 176
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            2,
+            1
+          ],
+          "kind": "move"
+        },
+        "action_index": 11,
+        "actor_player": 0,
+        "child_task": "e20e0cbededb58f43442c9a996fe55809f0ef5db45d4f17bf591c3a060127535:action:11:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.03364568203687668,
+        "child_value_side_to_move": -0.03364568203687668,
+        "child_winner": null,
+        "divergence_ply": 46,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.08928339183330536,
+        "state_fingerprint": "e20e0cbededb58f43442c9a996fe55809f0ef5db45d4f17bf591c3a060127535",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 24,
+          "positive": 23
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            4,
+            1
+          ],
+          "kind": "move"
+        },
+        "action_index": 13,
+        "actor_player": 0,
+        "child_task": "e20e0cbededb58f43442c9a996fe55809f0ef5db45d4f17bf591c3a060127535:action:13:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.1494726836681366,
+        "child_value_side_to_move": -0.1494726836681366,
+        "child_winner": null,
+        "divergence_ply": 46,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.08928339183330536,
+        "state_fingerprint": "e20e0cbededb58f43442c9a996fe55809f0ef5db45d4f17bf591c3a060127535",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 19,
+          "positive": 19
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 437,
+          "positive": 456
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            2,
+            5
+          ],
+          "kind": "move"
+        },
+        "action_index": 47,
+        "actor_player": 1,
+        "child_task": "e4899cf29bf679815509b7c2ac50120fbc2c03d6ddf5e9d9f7074435938e99f5:action:47:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.08928339183330536,
+        "child_value_side_to_move": 0.08928339183330536,
+        "child_winner": null,
+        "divergence_ply": 45,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.14245378971099854,
+        "state_fingerprint": "e4899cf29bf679815509b7c2ac50120fbc2c03d6ddf5e9d9f7074435938e99f5",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 19,
+          "positive": 19
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 437,
+          "positive": 437
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            3,
+            6
+          ],
+          "kind": "move"
+        },
+        "action_index": 57,
+        "actor_player": 1,
+        "child_task": "e4899cf29bf679815509b7c2ac50120fbc2c03d6ddf5e9d9f7074435938e99f5:action:57:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.0060950955376029015,
+        "child_value_side_to_move": 0.0060950955376029015,
+        "child_winner": null,
+        "divergence_ply": 45,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.14245378971099854,
+        "state_fingerprint": "e4899cf29bf679815509b7c2ac50120fbc2c03d6ddf5e9d9f7074435938e99f5",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 2,
+          "positive": 2
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 46,
+          "positive": 46
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            5,
+            1
+          ],
+          "kind": "move"
+        },
+        "action_index": 14,
+        "actor_player": 0,
+        "child_task": "ed0c56a93c92356cf5bd9ca499ed0aec4da6c0a1de783e06882cc218f710eecd:action:14:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.3431852161884308,
+        "child_value_side_to_move": -0.3431852161884308,
+        "child_winner": null,
+        "divergence_ply": 50,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.3866105079650879,
+        "state_fingerprint": "ed0c56a93c92356cf5bd9ca499ed0aec4da6c0a1de783e06882cc218f710eecd",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 3,
+          "positive": 3
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 78,
+          "positive": 75
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "V",
+          "x": 1,
+          "y": 4
+        },
+        "action_index": 178,
+        "actor_player": 0,
+        "child_task": "ed0c56a93c92356cf5bd9ca499ed0aec4da6c0a1de783e06882cc218f710eecd:action:178:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.4886801540851593,
+        "child_value_side_to_move": -0.4886801540851593,
+        "child_winner": null,
+        "divergence_ply": 50,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.3866105079650879,
+        "state_fingerprint": "ed0c56a93c92356cf5bd9ca499ed0aec4da6c0a1de783e06882cc218f710eecd",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 18,
+          "positive": 18
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 450,
+          "positive": 468
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            5,
+            1
+          ],
+          "kind": "move"
+        },
+        "action_index": 14,
+        "actor_player": 0,
+        "child_task": "fa1aaf50d1579a73fe780367abc026ee29c1bdb538cec54adc2f025cb2e8f2dc:action:14:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.05873570218682289,
+        "child_value_side_to_move": -0.05873570218682289,
+        "child_winner": null,
+        "divergence_ply": 48,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.13514097034931183,
+        "state_fingerprint": "fa1aaf50d1579a73fe780367abc026ee29c1bdb538cec54adc2f025cb2e8f2dc",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 24,
+          "positive": 25
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "V",
+          "x": 1,
+          "y": 6
+        },
+        "action_index": 194,
+        "actor_player": 0,
+        "child_task": "fa1aaf50d1579a73fe780367abc026ee29c1bdb538cec54adc2f025cb2e8f2dc:action:194:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.11636744439601898,
+        "child_value_side_to_move": -0.11636744439601898,
+        "child_winner": null,
+        "divergence_ply": 48,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.13514097034931183,
+        "state_fingerprint": "fa1aaf50d1579a73fe780367abc026ee29c1bdb538cec54adc2f025cb2e8f2dc",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 3,
+          "positive": 3
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 75,
+          "positive": 72
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            2,
+            3
+          ],
+          "kind": "move"
+        },
+        "action_index": 29,
+        "actor_player": 0,
+        "child_task": "ff7e9b2e551df5479f1dd6bcee946647c4a3220004aecef1f421c1bfcfcd4a9f:action:29:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.17711083590984344,
+        "child_value_side_to_move": -0.17711083590984344,
+        "child_winner": null,
+        "divergence_ply": 28,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.36895477771759033,
+        "state_fingerprint": "ff7e9b2e551df5479f1dd6bcee946647c4a3220004aecef1f421c1bfcfcd4a9f",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 4,
+          "positive": 4
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 56,
+          "positive": 60
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            4,
+            3
+          ],
+          "kind": "move"
+        },
+        "action_index": 31,
+        "actor_player": 0,
+        "child_task": "ff7e9b2e551df5479f1dd6bcee946647c4a3220004aecef1f421c1bfcfcd4a9f:action:31:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.2518983483314514,
+        "child_value_side_to_move": -0.2518983483314514,
+        "child_winner": null,
+        "divergence_ply": 28,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.36895477771759033,
+        "state_fingerprint": "ff7e9b2e551df5479f1dd6bcee946647c4a3220004aecef1f421c1bfcfcd4a9f",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 12,
+          "positive": 12
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 180,
+          "positive": 168
+        },
+        "value_source": "neural_value_head"
+      }
+    ],
+    "checkpoint": "models/checkpoints/exp_001r_vonly_strict.pt",
+    "checkpoint_sha256": "d58d9e47090e7ca0cbf3b4cfa02b7ab6a2a56ded16ce7c4090dcac202b72f098",
+    "immediate_win_recognition": {
+      "child_value_non_positive_count": 0,
+      "child_value_positive_count": 1,
+      "expected_sign": "positive for side to move, which has an immediate winning reply",
+      "proof_positive_action_count": 1,
+      "sign_accuracy_for_proven_immediate_win": 1.0
+    },
+    "model_value_semantics": "tanh scalar from side-to-move perspective; after a non-terminal observed action, side to move is the opponent",
+    "opponent_to_move_value_when_an_immediate_win_exists": {
+      "count": 1,
+      "max": 0.540040910243988,
+      "mean": 0.540040910243988,
+      "median": 0.540040910243988,
+      "min": 0.540040910243988,
+      "negative_count": 0,
+      "positive_count": 1,
+      "zero_count": 0
+    },
+    "root_value_side_to_move": {
+      "count": 15,
+      "max": 0.3866105079650879,
+      "mean": 0.05404184286793073,
+      "median": 0.09723138064146042,
+      "min": -0.32780811190605164,
+      "negative_count": 4,
+      "positive_count": 11,
+      "zero_count": 0
+    },
+    "same_values_converted_to_original_actor_perspective": {
+      "count": 1,
+      "max": -0.540040910243988,
+      "mean": -0.540040910243988,
+      "median": -0.540040910243988,
+      "min": -0.540040910243988,
+      "negative_count": 1,
+      "positive_count": 0,
+      "zero_count": 0
+    },
+    "tactical_class_counts": {
+      "no_immediate_win_found_within_one_reply": 29,
+      "opponent_has_immediate_winning_reply": 1
+    }
+  },
+  "candidate_minus_incumbent_child_value": {
+    "count": 30,
+    "rows": [
+      {
+        "action_index": 20,
+        "candidate_child_value_side_to_move": 0.006982890889048576,
+        "candidate_minus_incumbent_child_value": 0.15649083070456982,
+        "incumbent_child_value_side_to_move": -0.14950793981552124,
+        "state_fingerprint": "14f357603d2490d07791cbb543b4abacf61e1ba741406bb2c1dfb51102e5b70e",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 30,
+        "candidate_child_value_side_to_move": -0.022234901785850525,
+        "candidate_minus_incumbent_child_value": 0.11806538701057434,
+        "incumbent_child_value_side_to_move": -0.14030028879642487,
+        "state_fingerprint": "14f357603d2490d07791cbb543b4abacf61e1ba741406bb2c1dfb51102e5b70e",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 68,
+        "candidate_child_value_side_to_move": -0.10681964457035065,
+        "candidate_minus_incumbent_child_value": -0.3502228558063507,
+        "incumbent_child_value_side_to_move": 0.24340321123600006,
+        "state_fingerprint": "58095a3964984ac98ef2e70f271034afd9664c754df1ac6000db04605b835679",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 161,
+        "candidate_child_value_side_to_move": -0.22357527911663055,
+        "candidate_minus_incumbent_child_value": -0.5057437568902969,
+        "incumbent_child_value_side_to_move": 0.2821684777736664,
+        "state_fingerprint": "58095a3964984ac98ef2e70f271034afd9664c754df1ac6000db04605b835679",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 69,
+        "candidate_child_value_side_to_move": 0.13461996614933014,
+        "candidate_minus_incumbent_child_value": -0.12071217596530914,
+        "incumbent_child_value_side_to_move": 0.2553321421146393,
+        "state_fingerprint": "599d9ec08e57b184d699c458e57e95a8fc7664b8058981dbfa6ec72f182370fc",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 86,
+        "candidate_child_value_side_to_move": 0.06294667720794678,
+        "candidate_minus_incumbent_child_value": -0.21489766240119934,
+        "incumbent_child_value_side_to_move": 0.2778443396091461,
+        "state_fingerprint": "599d9ec08e57b184d699c458e57e95a8fc7664b8058981dbfa6ec72f182370fc",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 21,
+        "candidate_child_value_side_to_move": -0.07431074231863022,
+        "candidate_minus_incumbent_child_value": 0.10418953746557236,
+        "incumbent_child_value_side_to_move": -0.17850027978420258,
+        "state_fingerprint": "649f72f062542052c46f469ac375504ed6e0a96b23ed26a57a6c1fc20bdf62d3",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 23,
+        "candidate_child_value_side_to_move": -0.0955875888466835,
+        "candidate_minus_incumbent_child_value": 0.09216528385877609,
+        "incumbent_child_value_side_to_move": -0.1877528727054596,
+        "state_fingerprint": "649f72f062542052c46f469ac375504ed6e0a96b23ed26a57a6c1fc20bdf62d3",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 10,
+        "candidate_child_value_side_to_move": -0.049799177795648575,
+        "candidate_minus_incumbent_child_value": 0.033311884850263596,
+        "incumbent_child_value_side_to_move": -0.08311106264591217,
+        "state_fingerprint": "6b84e461f801065fdb5d6f73179d811e1ff3f952b27de55742a919d847d451dc",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 12,
+        "candidate_child_value_side_to_move": -0.14245378971099854,
+        "candidate_minus_incumbent_child_value": -0.039010293781757355,
+        "incumbent_child_value_side_to_move": -0.10344349592924118,
+        "state_fingerprint": "6b84e461f801065fdb5d6f73179d811e1ff3f952b27de55742a919d847d451dc",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 48,
+        "candidate_child_value_side_to_move": 0.540040910243988,
+        "candidate_minus_incumbent_child_value": 0.2967938184738159,
+        "incumbent_child_value_side_to_move": 0.24324709177017212,
+        "state_fingerprint": "713d82f0e19be40e32d08ba2dff4808f5934ec0b1c6879382f775a0fa67974c6",
+        "tactical_class": "opponent_has_immediate_winning_reply"
+      },
+      {
+        "action_index": 84,
+        "candidate_child_value_side_to_move": 0.34241876006126404,
+        "candidate_minus_incumbent_child_value": 0.07515570521354675,
+        "incumbent_child_value_side_to_move": 0.2672630548477173,
+        "state_fingerprint": "713d82f0e19be40e32d08ba2dff4808f5934ec0b1c6879382f775a0fa67974c6",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 19,
+        "candidate_child_value_side_to_move": 0.13012245297431946,
+        "candidate_minus_incumbent_child_value": 0.2750803083181381,
+        "incumbent_child_value_side_to_move": -0.14495785534381866,
+        "state_fingerprint": "9c4a3fb03a2c0d7e748234f50eeb5a5119d5c5346362158884357df4a3f0bfb7",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 143,
+        "candidate_child_value_side_to_move": -0.056086257100105286,
+        "candidate_minus_incumbent_child_value": 0.1187269389629364,
+        "incumbent_child_value_side_to_move": -0.1748131960630417,
+        "state_fingerprint": "9c4a3fb03a2c0d7e748234f50eeb5a5119d5c5346362158884357df4a3f0bfb7",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 19,
+        "candidate_child_value_side_to_move": 0.08699682354927063,
+        "candidate_minus_incumbent_child_value": 0.19447079300880432,
+        "incumbent_child_value_side_to_move": -0.10747396945953369,
+        "state_fingerprint": "a7af793e2c3b9b4d09b25fc0619306be56d12cf5a9445028518d87db354247c1",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 21,
+        "candidate_child_value_side_to_move": 0.008291196078062057,
+        "candidate_minus_incumbent_child_value": 0.10699064657092094,
+        "incumbent_child_value_side_to_move": -0.09869945049285889,
+        "state_fingerprint": "a7af793e2c3b9b4d09b25fc0619306be56d12cf5a9445028518d87db354247c1",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 49,
+        "candidate_child_value_side_to_move": 0.45920541882514954,
+        "candidate_minus_incumbent_child_value": 0.13885930180549622,
+        "incumbent_child_value_side_to_move": 0.3203461170196533,
+        "state_fingerprint": "ab0b7d6f4890ebb8cdee758caca41a12aac7b93c36d25e16d636febeca37d5d9",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 59,
+        "candidate_child_value_side_to_move": 0.40878620743751526,
+        "candidate_minus_incumbent_child_value": 0.10262170433998108,
+        "incumbent_child_value_side_to_move": 0.3061645030975342,
+        "state_fingerprint": "ab0b7d6f4890ebb8cdee758caca41a12aac7b93c36d25e16d636febeca37d5d9",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 65,
+        "candidate_child_value_side_to_move": 0.31319600343704224,
+        "candidate_minus_incumbent_child_value": -0.00803115963935852,
+        "incumbent_child_value_side_to_move": 0.32122716307640076,
+        "state_fingerprint": "aee39179eb03072e2752021334d71da4a3d1f89abd232cb4881159852d2c09a0",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 92,
+        "candidate_child_value_side_to_move": 0.14296996593475342,
+        "candidate_minus_incumbent_child_value": -0.1610841155052185,
+        "incumbent_child_value_side_to_move": 0.3040540814399719,
+        "state_fingerprint": "aee39179eb03072e2752021334d71da4a3d1f89abd232cb4881159852d2c09a0",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 11,
+        "candidate_child_value_side_to_move": -0.03364568203687668,
+        "candidate_minus_incumbent_child_value": 0.1362260952591896,
+        "incumbent_child_value_side_to_move": -0.16987177729606628,
+        "state_fingerprint": "e20e0cbededb58f43442c9a996fe55809f0ef5db45d4f17bf591c3a060127535",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 13,
+        "candidate_child_value_side_to_move": -0.1494726836681366,
+        "candidate_minus_incumbent_child_value": 0.02482663094997406,
+        "incumbent_child_value_side_to_move": -0.17429931461811066,
+        "state_fingerprint": "e20e0cbededb58f43442c9a996fe55809f0ef5db45d4f17bf591c3a060127535",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 47,
+        "candidate_child_value_side_to_move": 0.08928339183330536,
+        "candidate_minus_incumbent_child_value": -0.20048092305660248,
+        "incumbent_child_value_side_to_move": 0.28976431488990784,
+        "state_fingerprint": "e4899cf29bf679815509b7c2ac50120fbc2c03d6ddf5e9d9f7074435938e99f5",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 57,
+        "candidate_child_value_side_to_move": 0.0060950955376029015,
+        "candidate_minus_incumbent_child_value": -0.2726679006591439,
+        "incumbent_child_value_side_to_move": 0.2787629961967468,
+        "state_fingerprint": "e4899cf29bf679815509b7c2ac50120fbc2c03d6ddf5e9d9f7074435938e99f5",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 14,
+        "candidate_child_value_side_to_move": -0.3431852161884308,
+        "candidate_minus_incumbent_child_value": -0.23799998313188553,
+        "incumbent_child_value_side_to_move": -0.10518523305654526,
+        "state_fingerprint": "ed0c56a93c92356cf5bd9ca499ed0aec4da6c0a1de783e06882cc218f710eecd",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 178,
+        "candidate_child_value_side_to_move": -0.4886801540851593,
+        "candidate_minus_incumbent_child_value": -0.34112054109573364,
+        "incumbent_child_value_side_to_move": -0.14755961298942566,
+        "state_fingerprint": "ed0c56a93c92356cf5bd9ca499ed0aec4da6c0a1de783e06882cc218f710eecd",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 14,
+        "candidate_child_value_side_to_move": -0.05873570218682289,
+        "candidate_minus_incumbent_child_value": 0.08417752012610435,
+        "incumbent_child_value_side_to_move": -0.14291322231292725,
+        "state_fingerprint": "fa1aaf50d1579a73fe780367abc026ee29c1bdb538cec54adc2f025cb2e8f2dc",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 194,
+        "candidate_child_value_side_to_move": -0.11636744439601898,
+        "candidate_minus_incumbent_child_value": 0.03693521022796631,
+        "incumbent_child_value_side_to_move": -0.1533026546239853,
+        "state_fingerprint": "fa1aaf50d1579a73fe780367abc026ee29c1bdb538cec54adc2f025cb2e8f2dc",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 29,
+        "candidate_child_value_side_to_move": -0.17711083590984344,
+        "candidate_minus_incumbent_child_value": -0.018521368503570557,
+        "incumbent_child_value_side_to_move": -0.1585894674062729,
+        "state_fingerprint": "ff7e9b2e551df5479f1dd6bcee946647c4a3220004aecef1f421c1bfcfcd4a9f",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      },
+      {
+        "action_index": 31,
+        "candidate_child_value_side_to_move": -0.2518983483314514,
+        "candidate_minus_incumbent_child_value": -0.11483067274093628,
+        "incumbent_child_value_side_to_move": -0.13706767559051514,
+        "state_fingerprint": "ff7e9b2e551df5479f1dd6bcee946647c4a3220004aecef1f421c1bfcfcd4a9f",
+        "tactical_class": "no_immediate_win_found_within_one_reply"
+      }
+    ],
+    "summary": {
+      "count": 30,
+      "max": 0.2967938184738159,
+      "mean": -0.016341193734357756,
+      "median": 0.03512354753911495,
+      "min": -0.5057437568902969,
+      "negative_count": 13,
+      "positive_count": 17,
+      "zero_count": 0
+    }
+  },
+  "dataset": "data/experiments/exp_001/heuristic_decisive_games.jsonl",
+  "dataset_sha256": "d9e027c3e4537146dcfa7368baee0ccc01be4fbc067bff01f36fc50f859437b9",
+  "elapsed_seconds": 53.626802815999326,
+  "experiment": "tactical_value_recognition_audit",
+  "incumbent": {
+    "actions": [
+      {
+        "action": {
+          "destination": [
+            2,
+            2
+          ],
+          "kind": "move"
+        },
+        "action_index": 20,
+        "actor_player": 0,
+        "child_task": "14f357603d2490d07791cbb543b4abacf61e1ba741406bb2c1dfb51102e5b70e:action:20:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.14950793981552124,
+        "child_value_side_to_move": -0.14950793981552124,
+        "child_winner": null,
+        "divergence_ply": 24,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.2778443396091461,
+        "state_fingerprint": "14f357603d2490d07791cbb543b4abacf61e1ba741406bb2c1dfb51102e5b70e",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 6,
+          "positive": 6
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 78,
+          "positive": 72
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            3,
+            3
+          ],
+          "kind": "move"
+        },
+        "action_index": 30,
+        "actor_player": 0,
+        "child_task": "14f357603d2490d07791cbb543b4abacf61e1ba741406bb2c1dfb51102e5b70e:action:30:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.14030028879642487,
+        "child_value_side_to_move": -0.14030028879642487,
+        "child_winner": null,
+        "divergence_ply": 24,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.2778443396091461,
+        "state_fingerprint": "14f357603d2490d07791cbb543b4abacf61e1ba741406bb2c1dfb51102e5b70e",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 25,
+          "positive": 25
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 300,
+          "positive": 325
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            5,
+            7
+          ],
+          "kind": "move"
+        },
+        "action_index": 68,
+        "actor_player": 1,
+        "child_task": "58095a3964984ac98ef2e70f271034afd9664c754df1ac6000db04605b835679:action:68:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.24340321123600006,
+        "child_value_side_to_move": 0.24340321123600006,
+        "child_winner": null,
+        "divergence_ply": 21,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.14495785534381866,
+        "state_fingerprint": "58095a3964984ac98ef2e70f271034afd9664c754df1ac6000db04605b835679",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 11,
+          "positive": 11
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "V",
+          "x": 0,
+          "y": 2
+        },
+        "action_index": 161,
+        "actor_player": 1,
+        "child_task": "58095a3964984ac98ef2e70f271034afd9664c754df1ac6000db04605b835679:action:161:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.2821684777736664,
+        "child_value_side_to_move": 0.2821684777736664,
+        "child_winner": null,
+        "divergence_ply": 21,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.14495785534381866,
+        "state_fingerprint": "58095a3964984ac98ef2e70f271034afd9664c754df1ac6000db04605b835679",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 11,
+          "positive": 11
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            6,
+            7
+          ],
+          "kind": "move"
+        },
+        "action_index": 69,
+        "actor_player": 1,
+        "child_task": "599d9ec08e57b184d699c458e57e95a8fc7664b8058981dbfa6ec72f182370fc:action:69:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.2553321421146393,
+        "child_value_side_to_move": 0.2553321421146393,
+        "child_winner": null,
+        "divergence_ply": 23,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.09869945049285889,
+        "state_fingerprint": "599d9ec08e57b184d699c458e57e95a8fc7664b8058981dbfa6ec72f182370fc",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 12,
+          "positive": 12
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "H",
+          "x": 5,
+          "y": 0
+        },
+        "action_index": 86,
+        "actor_player": 1,
+        "child_task": "599d9ec08e57b184d699c458e57e95a8fc7664b8058981dbfa6ec72f182370fc:action:86:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.2778443396091461,
+        "child_value_side_to_move": 0.2778443396091461,
+        "child_winner": null,
+        "divergence_ply": 23,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.09869945049285889,
+        "state_fingerprint": "599d9ec08e57b184d699c458e57e95a8fc7664b8058981dbfa6ec72f182370fc",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 18,
+          "positive": 18
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 216,
+          "positive": 216
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            3,
+            2
+          ],
+          "kind": "move"
+        },
+        "action_index": 21,
+        "actor_player": 0,
+        "child_task": "649f72f062542052c46f469ac375504ed6e0a96b23ed26a57a6c1fc20bdf62d3:action:21:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.17850027978420258,
+        "child_value_side_to_move": -0.17850027978420258,
+        "child_winner": null,
+        "divergence_ply": 16,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.3040540814399719,
+        "state_fingerprint": "649f72f062542052c46f469ac375504ed6e0a96b23ed26a57a6c1fc20bdf62d3",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 27,
+          "positive": 27
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 216,
+          "positive": 243
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            5,
+            2
+          ],
+          "kind": "move"
+        },
+        "action_index": 23,
+        "actor_player": 0,
+        "child_task": "649f72f062542052c46f469ac375504ed6e0a96b23ed26a57a6c1fc20bdf62d3:action:23:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.1877528727054596,
+        "child_value_side_to_move": -0.1877528727054596,
+        "child_winner": null,
+        "divergence_ply": 16,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.3040540814399719,
+        "state_fingerprint": "649f72f062542052c46f469ac375504ed6e0a96b23ed26a57a6c1fc20bdf62d3",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 9,
+          "positive": 8
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            1,
+            1
+          ],
+          "kind": "move"
+        },
+        "action_index": 10,
+        "actor_player": 0,
+        "child_task": "6b84e461f801065fdb5d6f73179d811e1ff3f952b27de55742a919d847d451dc:action:10:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.08311106264591217,
+        "child_value_side_to_move": -0.08311106264591217,
+        "child_winner": null,
+        "divergence_ply": 44,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.2918310761451721,
+        "state_fingerprint": "6b84e461f801065fdb5d6f73179d811e1ff3f952b27de55742a919d847d451dc",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 23,
+          "positive": 22
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            3,
+            1
+          ],
+          "kind": "move"
+        },
+        "action_index": 12,
+        "actor_player": 0,
+        "child_task": "6b84e461f801065fdb5d6f73179d811e1ff3f952b27de55742a919d847d451dc:action:12:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.10344349592924118,
+        "child_value_side_to_move": -0.10344349592924118,
+        "child_winner": null,
+        "divergence_ply": 44,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.2918310761451721,
+        "state_fingerprint": "6b84e461f801065fdb5d6f73179d811e1ff3f952b27de55742a919d847d451dc",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 19,
+          "positive": 19
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 418,
+          "positive": 437
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            3,
+            5
+          ],
+          "kind": "move"
+        },
+        "action_index": 48,
+        "actor_player": 1,
+        "child_task": "713d82f0e19be40e32d08ba2dff4808f5934ec0b1c6879382f775a0fa67974c6:action:48:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.24324709177017212,
+        "child_value_side_to_move": 0.24324709177017212,
+        "child_winner": null,
+        "divergence_ply": 39,
+        "opponent_has_immediate_winning_reply": true,
+        "opponent_immediate_winning_replies": [
+          4
+        ],
+        "root_value_side_to_move": -0.16823963820934296,
+        "state_fingerprint": "713d82f0e19be40e32d08ba2dff4808f5934ec0b1c6879382f775a0fa67974c6",
+        "tactical_class": "opponent_has_immediate_winning_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 2,
+          "positive": 2
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 40,
+          "positive": 40
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "H",
+          "x": 3,
+          "y": 0
+        },
+        "action_index": 84,
+        "actor_player": 1,
+        "child_task": "713d82f0e19be40e32d08ba2dff4808f5934ec0b1c6879382f775a0fa67974c6:action:84:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.2672630548477173,
+        "child_value_side_to_move": 0.2672630548477173,
+        "child_winner": null,
+        "divergence_ply": 39,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.16823963820934296,
+        "state_fingerprint": "713d82f0e19be40e32d08ba2dff4808f5934ec0b1c6879382f775a0fa67974c6",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 7,
+          "positive": 7
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 140,
+          "positive": 140
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            1,
+            2
+          ],
+          "kind": "move"
+        },
+        "action_index": 19,
+        "actor_player": 0,
+        "child_task": "9c4a3fb03a2c0d7e748234f50eeb5a5119d5c5346362158884357df4a3f0bfb7:action:19:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.14495785534381866,
+        "child_value_side_to_move": -0.14495785534381866,
+        "child_winner": null,
+        "divergence_ply": 20,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.3543362021446228,
+        "state_fingerprint": "9c4a3fb03a2c0d7e748234f50eeb5a5119d5c5346362158884357df4a3f0bfb7",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 2,
+          "positive": 2
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 21,
+          "positive": 21
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "H",
+          "x": 6,
+          "y": 7
+        },
+        "action_index": 143,
+        "actor_player": 0,
+        "child_task": "9c4a3fb03a2c0d7e748234f50eeb5a5119d5c5346362158884357df4a3f0bfb7:action:143:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.1748131960630417,
+        "child_value_side_to_move": -0.1748131960630417,
+        "child_winner": null,
+        "divergence_ply": 20,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.3543362021446228,
+        "state_fingerprint": "9c4a3fb03a2c0d7e748234f50eeb5a5119d5c5346362158884357df4a3f0bfb7",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 46,
+          "positive": 46
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 480,
+          "positive": 486
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            1,
+            2
+          ],
+          "kind": "move"
+        },
+        "action_index": 19,
+        "actor_player": 0,
+        "child_task": "a7af793e2c3b9b4d09b25fc0619306be56d12cf5a9445028518d87db354247c1:action:19:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.10747396945953369,
+        "child_value_side_to_move": -0.10747396945953369,
+        "child_winner": null,
+        "divergence_ply": 22,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.3468824326992035,
+        "state_fingerprint": "a7af793e2c3b9b4d09b25fc0619306be56d12cf5a9445028518d87db354247c1",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 2,
+          "positive": 2
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 24,
+          "positive": 22
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            3,
+            2
+          ],
+          "kind": "move"
+        },
+        "action_index": 21,
+        "actor_player": 0,
+        "child_task": "a7af793e2c3b9b4d09b25fc0619306be56d12cf5a9445028518d87db354247c1:action:21:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.09869945049285889,
+        "child_value_side_to_move": -0.09869945049285889,
+        "child_winner": null,
+        "divergence_ply": 22,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.3468824326992035,
+        "state_fingerprint": "a7af793e2c3b9b4d09b25fc0619306be56d12cf5a9445028518d87db354247c1",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 26,
+          "positive": 26
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 286,
+          "positive": 312
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            4,
+            5
+          ],
+          "kind": "move"
+        },
+        "action_index": 49,
+        "actor_player": 1,
+        "child_task": "ab0b7d6f4890ebb8cdee758caca41a12aac7b93c36d25e16d636febeca37d5d9:action:49:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.3203461170196533,
+        "child_value_side_to_move": 0.3203461170196533,
+        "child_winner": null,
+        "divergence_ply": 37,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.05000964552164078,
+        "state_fingerprint": "ab0b7d6f4890ebb8cdee758caca41a12aac7b93c36d25e16d636febeca37d5d9",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 21,
+          "positive": 21
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 399,
+          "positive": 399
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            5,
+            6
+          ],
+          "kind": "move"
+        },
+        "action_index": 59,
+        "actor_player": 1,
+        "child_task": "ab0b7d6f4890ebb8cdee758caca41a12aac7b93c36d25e16d636febeca37d5d9:action:59:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.3061645030975342,
+        "child_value_side_to_move": 0.3061645030975342,
+        "child_winner": null,
+        "divergence_ply": 37,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.05000964552164078,
+        "state_fingerprint": "ab0b7d6f4890ebb8cdee758caca41a12aac7b93c36d25e16d636febeca37d5d9",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 5,
+          "positive": 5
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 95,
+          "positive": 95
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            2,
+            7
+          ],
+          "kind": "move"
+        },
+        "action_index": 65,
+        "actor_player": 1,
+        "child_task": "aee39179eb03072e2752021334d71da4a3d1f89abd232cb4881159852d2c09a0:action:65:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.32122716307640076,
+        "child_value_side_to_move": 0.32122716307640076,
+        "child_winner": null,
+        "divergence_ply": 15,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.19000011682510376,
+        "state_fingerprint": "aee39179eb03072e2752021334d71da4a3d1f89abd232cb4881159852d2c09a0",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 8,
+          "positive": 8
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "H",
+          "x": 3,
+          "y": 1
+        },
+        "action_index": 92,
+        "actor_player": 1,
+        "child_task": "aee39179eb03072e2752021334d71da4a3d1f89abd232cb4881159852d2c09a0:action:92:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.3040540814399719,
+        "child_value_side_to_move": 0.3040540814399719,
+        "child_winner": null,
+        "divergence_ply": 15,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.19000011682510376,
+        "state_fingerprint": "aee39179eb03072e2752021334d71da4a3d1f89abd232cb4881159852d2c09a0",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 22,
+          "positive": 22
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 176,
+          "positive": 176
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            2,
+            1
+          ],
+          "kind": "move"
+        },
+        "action_index": 11,
+        "actor_player": 0,
+        "child_task": "e20e0cbededb58f43442c9a996fe55809f0ef5db45d4f17bf591c3a060127535:action:11:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.16987177729606628,
+        "child_value_side_to_move": -0.16987177729606628,
+        "child_winner": null,
+        "divergence_ply": 46,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.28976431488990784,
+        "state_fingerprint": "e20e0cbededb58f43442c9a996fe55809f0ef5db45d4f17bf591c3a060127535",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 24,
+          "positive": 23
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            4,
+            1
+          ],
+          "kind": "move"
+        },
+        "action_index": 13,
+        "actor_player": 0,
+        "child_task": "e20e0cbededb58f43442c9a996fe55809f0ef5db45d4f17bf591c3a060127535:action:13:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.17429931461811066,
+        "child_value_side_to_move": -0.17429931461811066,
+        "child_winner": null,
+        "divergence_ply": 46,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.28976431488990784,
+        "state_fingerprint": "e20e0cbededb58f43442c9a996fe55809f0ef5db45d4f17bf591c3a060127535",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 19,
+          "positive": 19
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 437,
+          "positive": 456
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            2,
+            5
+          ],
+          "kind": "move"
+        },
+        "action_index": 47,
+        "actor_player": 1,
+        "child_task": "e4899cf29bf679815509b7c2ac50120fbc2c03d6ddf5e9d9f7074435938e99f5:action:47:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.28976431488990784,
+        "child_value_side_to_move": 0.28976431488990784,
+        "child_winner": null,
+        "divergence_ply": 45,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.10344349592924118,
+        "state_fingerprint": "e4899cf29bf679815509b7c2ac50120fbc2c03d6ddf5e9d9f7074435938e99f5",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 19,
+          "positive": 19
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 437,
+          "positive": 437
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            3,
+            6
+          ],
+          "kind": "move"
+        },
+        "action_index": 57,
+        "actor_player": 1,
+        "child_task": "e4899cf29bf679815509b7c2ac50120fbc2c03d6ddf5e9d9f7074435938e99f5:action:57:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": -0.2787629961967468,
+        "child_value_side_to_move": 0.2787629961967468,
+        "child_winner": null,
+        "divergence_ply": 45,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": -0.10344349592924118,
+        "state_fingerprint": "e4899cf29bf679815509b7c2ac50120fbc2c03d6ddf5e9d9f7074435938e99f5",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 2,
+          "positive": 2
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 46,
+          "positive": 46
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            5,
+            1
+          ],
+          "kind": "move"
+        },
+        "action_index": 14,
+        "actor_player": 0,
+        "child_task": "ed0c56a93c92356cf5bd9ca499ed0aec4da6c0a1de783e06882cc218f710eecd:action:14:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.10518523305654526,
+        "child_value_side_to_move": -0.10518523305654526,
+        "child_winner": null,
+        "divergence_ply": 50,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.2927558124065399,
+        "state_fingerprint": "ed0c56a93c92356cf5bd9ca499ed0aec4da6c0a1de783e06882cc218f710eecd",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 3,
+          "positive": 3
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 78,
+          "positive": 75
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "V",
+          "x": 1,
+          "y": 4
+        },
+        "action_index": 178,
+        "actor_player": 0,
+        "child_task": "ed0c56a93c92356cf5bd9ca499ed0aec4da6c0a1de783e06882cc218f710eecd:action:178:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.14755961298942566,
+        "child_value_side_to_move": -0.14755961298942566,
+        "child_winner": null,
+        "divergence_ply": 50,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.2927558124065399,
+        "state_fingerprint": "ed0c56a93c92356cf5bd9ca499ed0aec4da6c0a1de783e06882cc218f710eecd",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 18,
+          "positive": 18
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 450,
+          "positive": 468
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            5,
+            1
+          ],
+          "kind": "move"
+        },
+        "action_index": 14,
+        "actor_player": 0,
+        "child_task": "fa1aaf50d1579a73fe780367abc026ee29c1bdb538cec54adc2f025cb2e8f2dc:action:14:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.14291322231292725,
+        "child_value_side_to_move": -0.14291322231292725,
+        "child_winner": null,
+        "divergence_ply": 48,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.27901846170425415,
+        "state_fingerprint": "fa1aaf50d1579a73fe780367abc026ee29c1bdb538cec54adc2f025cb2e8f2dc",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 1,
+          "positive": 1
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 24,
+          "positive": 25
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "kind": "wall",
+          "orientation": "V",
+          "x": 1,
+          "y": 6
+        },
+        "action_index": 194,
+        "actor_player": 0,
+        "child_task": "fa1aaf50d1579a73fe780367abc026ee29c1bdb538cec54adc2f025cb2e8f2dc:action:194:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.1533026546239853,
+        "child_value_side_to_move": -0.1533026546239853,
+        "child_winner": null,
+        "divergence_ply": 48,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.27901846170425415,
+        "state_fingerprint": "fa1aaf50d1579a73fe780367abc026ee29c1bdb538cec54adc2f025cb2e8f2dc",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 3,
+          "positive": 3
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 75,
+          "positive": 72
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            2,
+            3
+          ],
+          "kind": "move"
+        },
+        "action_index": 29,
+        "actor_player": 0,
+        "child_task": "ff7e9b2e551df5479f1dd6bcee946647c4a3220004aecef1f421c1bfcfcd4a9f:action:29:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.1585894674062729,
+        "child_value_side_to_move": -0.1585894674062729,
+        "child_winner": null,
+        "divergence_ply": 28,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.30382242798805237,
+        "state_fingerprint": "ff7e9b2e551df5479f1dd6bcee946647c4a3220004aecef1f421c1bfcfcd4a9f",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 4,
+          "positive": 4
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 56,
+          "positive": 60
+        },
+        "value_source": "neural_value_head"
+      },
+      {
+        "action": {
+          "destination": [
+            4,
+            3
+          ],
+          "kind": "move"
+        },
+        "action_index": 31,
+        "actor_player": 0,
+        "child_task": "ff7e9b2e551df5479f1dd6bcee946647c4a3220004aecef1f421c1bfcfcd4a9f:action:31:child",
+        "child_terminal": false,
+        "child_value_actor_perspective": 0.13706767559051514,
+        "child_value_side_to_move": -0.13706767559051514,
+        "child_winner": null,
+        "divergence_ply": 28,
+        "opponent_has_immediate_winning_reply": false,
+        "opponent_immediate_winning_replies": [],
+        "root_value_side_to_move": 0.30382242798805237,
+        "state_fingerprint": "ff7e9b2e551df5479f1dd6bcee946647c4a3220004aecef1f421c1bfcfcd4a9f",
+        "tactical_class": "no_immediate_win_found_within_one_reply",
+        "trajectory_membership_distinct_games": {
+          "negative": 12,
+          "positive": 12
+        },
+        "trajectory_membership_occurrences": {
+          "negative": 180,
+          "positive": 168
+        },
+        "value_source": "neural_value_head"
+      }
+    ],
+    "checkpoint": "models/checkpoints/neural_v1.pt",
+    "checkpoint_sha256": "8a2fc20f1f3c55c376bd13200945efe19dc0f5a1923293815ddbd06a22e9f385",
+    "immediate_win_recognition": {
+      "child_value_non_positive_count": 0,
+      "child_value_positive_count": 1,
+      "expected_sign": "positive for side to move, which has an immediate winning reply",
+      "proof_positive_action_count": 1,
+      "sign_accuracy_for_proven_immediate_win": 1.0
+    },
+    "model_value_semantics": "tanh scalar from side-to-move perspective; after a non-terminal observed action, side to move is the opponent",
+    "opponent_to_move_value_when_an_immediate_win_exists": {
+      "count": 1,
+      "max": 0.24324709177017212,
+      "mean": 0.24324709177017212,
+      "median": 0.24324709177017212,
+      "min": 0.24324709177017212,
+      "negative_count": 0,
+      "positive_count": 1,
+      "zero_count": 0
+    },
+    "root_value_side_to_move": {
+      "count": 15,
+      "max": 0.3543362021446228,
+      "mean": 0.13233059644699097,
+      "median": 0.27901846170425415,
+      "min": -0.19000011682510376,
+      "negative_count": 6,
+      "positive_count": 9,
+      "zero_count": 0
+    },
+    "same_values_converted_to_original_actor_perspective": {
+      "count": 1,
+      "max": -0.24324709177017212,
+      "mean": -0.24324709177017212,
+      "median": -0.24324709177017212,
+      "min": -0.24324709177017212,
+      "negative_count": 1,
+      "positive_count": 0,
+      "zero_count": 0
+    },
+    "tactical_class_counts": {
+      "no_immediate_win_found_within_one_reply": 29,
+      "opponent_has_immediate_winning_reply": 1
+    }
+  },
+  "inference": {
+    "batch_size": 128,
+    "checkpoint_written": false,
+    "checkpoints_evaluated": [
+      "incumbent",
+      "candidate"
+    ],
+    "device": "cpu",
+    "heuristic_evaluator_used": false,
+    "mcts_or_puct_used": false,
+    "model_mode": "eval",
+    "optimizer_used": false,
+    "production_ai_modified": false,
+    "training_performed": false,
+    "unique_model_input_states_per_checkpoint": 45
+  },
+  "integrity": {
+    "all_observed_actions_legal": true,
+    "all_transitions_reconstructed_by_pinned_dataset_loader": true,
+    "cross_outcome_pairs": 19516,
+    "dataset_sha256_matches_pinned_source": true,
+    "games": 50,
+    "records_and_verified_transitions": 3780,
+    "unique_divergence_states": 15,
+    "unique_observed_actions": 30
+  },
+  "interpretation_limits": [
+    "The 15 divergence states and 30 observed actions are a selected cohort from one 50-game heuristic dataset, not a representative sample of Quoridor positions.",
+    "The same state-action can occur in both positive and negative trajectory groups; final trajectory labels are descriptive membership, not local action-quality ground truth.",
+    "An immediate winning reply is an exact tactical proof within the tested horizon. Absence of such a reply does not establish safety, strategic superiority, or a forced result.",
+    "Neural values are predictions, not exact outcomes. Sign agreement on proven immediate wins measures recognition only for the proven subset.",
+    "The two checkpoints are compared as frozen artifacts; this audit does not establish generalization or justify retraining."
+  ],
+  "pair_rows_are_not_independent_samples": true,
+  "tactical_proof": {
+    "all_legal_opponent_replies_examined": true,
+    "exact_scope": "one opponent reply after the observed action",
+    "method": "For every observed action, enumerate every legal opponent reply and retain replies whose engine transition immediately sets winner to the opponent.",
+    "no_immediate_win_found_is_not_a_proof_of_safety_or_strategic_quality": true
+  }
+}
