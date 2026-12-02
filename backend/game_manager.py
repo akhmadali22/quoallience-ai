@@ -13,6 +13,7 @@ class GameSession:
     human_player: int
     ai_time_limit: float
     ai_max_depth: int
+    ai_simulations: int = 64
     history: list[dict[str, Any]] = field(default_factory=list)
 
     @property
@@ -34,6 +35,8 @@ class GameSession:
             **self.state.to_dict(),
             "human_player": self.human_player,
             "ai_player": self.ai_player,
+            "ai_simulations": self.ai_simulations,
+            "ai_type": "neural_mcts",
             "status": self.status(),
         }
 
@@ -50,6 +53,7 @@ class GameManager:
         first_player: str = "human",
         ai_time_limit: float = 55,
         ai_max_depth: int = 5,
+        ai_simulations: int = 64,
     ) -> GameSession:
         if human_player not in (0, 1):
             raise ValueError("human_player harus 0 atau 1.")
@@ -72,6 +76,7 @@ class GameManager:
             human_player=human_player,
             ai_time_limit=ai_time_limit,
             ai_max_depth=ai_max_depth,
+            ai_simulations=ai_simulations,
         )
 
         self._games[session.game_id] = session
