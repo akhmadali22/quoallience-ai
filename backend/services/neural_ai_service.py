@@ -32,7 +32,7 @@ class NeuralAIService:
         self.checkpoint = str(
             Path(checkpoint or os.getenv(
                 "QUORIDOR_NEURAL_CHECKPOINT",
-                "models/checkpoints/neural_v1.pt",
+                "models/checkpoints/neural_v2.pt",
             )).expanduser()
         )
         self.device = device or os.getenv("QUORIDOR_NEURAL_DEVICE", "cpu")

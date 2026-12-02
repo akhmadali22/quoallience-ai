@@ -92,6 +92,7 @@ def play_game(
     device: str,
     heuristic_time_limit: float,
     heuristic_max_depth: int,
+    progressive_widening: bool,
 ) -> dict:
     rng = random.Random(seed)
     mcts = MCTS(
@@ -102,7 +103,7 @@ def play_game(
         category_exploration=0.0,
         repetition_penalty=0.0,
         pawn_progress_bonus=0.0,
-        progressive_widening=args.progressive_widening,
+        progressive_widening=progressive_widening,
         wall_distance_weight=0.0,
         wall_route_weight=0.0,
         randomize_selection_ties=False,
@@ -256,6 +257,7 @@ def main() -> int:
                 device=args.device,
                 heuristic_time_limit=args.heuristic_time_limit,
                 heuristic_max_depth=args.heuristic_max_depth,
+                progressive_widening=args.progressive_widening,
             )
             games.append(game)
             pair_games.append(game)
