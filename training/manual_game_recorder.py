@@ -37,6 +37,8 @@ class ManualGameRecorder:
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.games_path = self.output_dir / "games.jsonl"
+        self.pending_dir = self.output_dir / "pending"
+        self.pending_dir.mkdir(parents=True, exist_ok=True)
         self.game_id = game_id or f"manual_{uuid.uuid4().hex[:12]}"
         self.started_at = datetime.now(timezone.utc).isoformat()
         self.players = players or {"0": "Player 0", "1": "Player 1"}
@@ -45,6 +47,30 @@ class ManualGameRecorder:
         self.initial_state = self.state.to_dict()
         self.actions: list[dict[str, Any]] = []
         self._finalized = False
+        self._write_pending()
+
+    @property
+    def pending_path(self) -> Path:
+        return self.pending_dir / f"{self.game_id}.json"
+
+    def _write_pending(self) -> None:
+        """Atomically persist the in-progress game after every action."""
+        payload = {
+            "schema_version": 1,
+            "game_id": self.game_id,
+            "source": "manual",
+            "started_at": self.started_at,
+            "status": "in_progress",
+            "players": self.players,
+            "checkpoint": self.checkpoint,
+            "initial_state": self.initial_state,
+            "current_state": self.state.to_dict(),
+            "plies": len(self.actions),
+            "actions": self.actions,
+        }
+        temporary = self.pending_path.with_suffix(".json.tmp")
+        temporary.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+        os.replace(temporary, self.pending_path)
 
     def record_action(
         self,
@@ -110,6 +136,7 @@ class ManualGameRecorder:
 
         self.actions.append(record)
         self.state = next_state
+        self._write_pending()
         return self.state
 
     def finish(
@@ -163,4 +190,5 @@ class ManualGameRecorder:
             handle.flush()
             os.fsync(handle.fileno())
         self._finalized = True
+        self.pending_path.unlink(missing_ok=True)
         return record
