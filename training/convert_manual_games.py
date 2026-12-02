@@ -78,7 +78,7 @@ def convert_game(game: dict[str, Any]) -> tuple[list[dict], list[dict]]:
             policies.append({
                 **common,
                 "policy": action["policy_target"],
-                "policy_mask": legal,
+                "policy_mask": action.get("policy_target_mask", legal),
                 "policy_target_kind": "recorded_search_distribution",
             })
 
