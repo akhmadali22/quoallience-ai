@@ -181,7 +181,7 @@ def audit_game(game: dict[str, Any]) -> tuple[list[dict], dict]:
             })
 
         source = action.get("actor_source")
-        if source == "human":
+        if status in {"completed", "draw"} and source == "human":
             policy_expected.append({
                 "game_id": gid, "ply": state.ply, "state": encode_state(state),
                 "value": target, "player": player,
@@ -190,7 +190,7 @@ def audit_game(game: dict[str, Any]) -> tuple[list[dict], dict]:
                 "policy_mask": legal,
                 "policy_target_kind": "human_action_imitation",
             })
-        elif action.get("policy_target"):
+        elif status in {"completed", "draw"} and action.get("policy_target"):
             mask = action.get("policy_target_mask", legal)
             if not isinstance(mask, list) or not mask or len(mask) != len(set(mask)):
                 raise ValueError(f"{where}: malformed policy target mask")
@@ -231,6 +231,7 @@ def audit_game(game: dict[str, Any]) -> tuple[list[dict], dict]:
         "plies": len(actions), "initial_state": initial.to_dict(),
         "final_state": state.to_dict(), "value": value_expected,
         "policy": policy_expected, "within_game_duplicate_positions": duplicates,
+        "position_keys": list(seen_positions.keys()),
         "actors": {
             "human": sum(a.get("actor_source") == "human" for a in actions),
             "ai": sum(a.get("actor_source") == "ai" for a in actions),
@@ -295,16 +296,14 @@ def main() -> int:
         expected_policies.extend(local_policies)
         source_rows.append((directory, values, policies))
 
-    state_occurrences: dict[tuple, list[tuple[str, int]]] = defaultdict(list)
+    state_occurrences: dict[tuple, list[str]] = defaultdict(list)
     for summary in all_games:
-        for row in summary["value"]:
-            # Use encoded state as an exact key; it is side-to-move relative.
-            state_occurrences[json.dumps(row["state"], separators=(",", ":"))].append(
-                (summary["game_id"], row["ply"])
-            )
+        for position in summary["position_keys"]:
+            # Exclude ply from identity; compare board, turn, and wall inventory.
+            state_occurrences[position].append(summary["game_id"])
     duplicate_groups = {
         key: refs for key, refs in state_occurrences.items()
-        if len({gid for gid, _ in refs}) > 1
+        if len(set(refs)) > 1
     }
 
     print("MANUAL GAME INTEGRITY AUDIT: PASS")
@@ -320,7 +319,7 @@ def main() -> int:
     if duplicate_groups:
         print("Cross-game duplicate state examples:")
         for refs in list(duplicate_groups.values())[:10]:
-            print("  " + ", ".join(f"{gid}@ply{ply}" for gid, ply in refs))
+            print("  " + ", ".join(gid for gid in refs))
     print("No training was performed; source files were read-only.")
     return 0
 
