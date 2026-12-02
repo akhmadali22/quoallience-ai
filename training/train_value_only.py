@@ -43,7 +43,10 @@ def load_value_samples(path: Path) -> list[dict]:
                 raise ValueError(
                     f"Value out of [-1, 1] at {path}:{line_num}: {v}"
                 )
-            samples.append({"state": record["state"], "value": v})
+            sample = {"state": record["state"], "value": v}
+            if record.get("game_id") is not None:
+                sample["game_id"] = str(record["game_id"])
+            samples.append(sample)
 
     if not samples:
         raise ValueError(f"No usable value samples found in {path}")
@@ -148,11 +151,32 @@ def main() -> int:
     samples = load_value_samples(args.replay)
     print(f"Loaded {len(samples):,} value training samples from {args.replay}")
 
-    random.shuffle(samples)
-    n_val = max(1, int(len(samples) * args.val_fraction)) if args.val_fraction > 0 else 0
-    val_samples = samples[:n_val]
-    train_samples = samples[n_val:]
-    print(f"Split: {len(train_samples):,} train / {len(val_samples):,} val")
+    # Keep every position from a game in exactly one split. Positions within
+    # one trajectory are highly correlated, so a random row split leaks game
+    # outcomes and produces an over-optimistic validation metric.
+    has_game_ids = all(sample.get("game_id") is not None for sample in samples)
+    if args.val_fraction > 0 and has_game_ids:
+        game_ids = sorted({sample["game_id"] for sample in samples})
+        if len(game_ids) < 2:
+            parser.error("At least two distinct game_id values are required for grouped validation")
+        random.shuffle(game_ids)
+        n_val_games = min(len(game_ids) - 1, max(1, int(round(len(game_ids) * args.val_fraction))))
+        val_game_ids = set(game_ids[:n_val_games])
+        val_samples = [s for s in samples if s["game_id"] in val_game_ids]
+        train_samples = [s for s in samples if s["game_id"] not in val_game_ids]
+        print(
+            f"Grouped split: {len(train_samples):,} train / {len(val_samples):,} val "
+            f"positions across {len(game_ids) - n_val_games} train games / "
+            f"{n_val_games} val games"
+        )
+    else:
+        if args.val_fraction > 0 and not has_game_ids:
+            print("WARNING: replay has no game_id on every sample; falling back to row-level split.")
+        random.shuffle(samples)
+        n_val = max(1, int(len(samples) * args.val_fraction)) if args.val_fraction > 0 else 0
+        val_samples = samples[:n_val]
+        train_samples = samples[n_val:]
+        print(f"Split: {len(train_samples):,} train / {len(val_samples):,} val")
 
     # ---- Build tensors ----
     train_states = torch.tensor(
@@ -251,6 +275,9 @@ def main() -> int:
             "value_samples": len(samples),
             "train_samples": len(train_samples),
             "val_samples": len(val_samples),
+            "grouped_by_game_id": has_game_ids and args.val_fraction > 0,
+            "train_games": len({s["game_id"] for s in train_samples if "game_id" in s}),
+            "val_games": len({s["game_id"] for s in val_samples if "game_id" in s}),
             "epochs": args.epochs,
             "learning_rate": args.learning_rate,
             "weight_decay": args.weight_decay,
