@@ -16,11 +16,13 @@ const emit = defineEmits(['new-game', 'update:action-mode'])
 
 const humanPlayer = ref(0)
 const firstPlayer = ref('human')
+const simulations = ref(64)
 
 function startNewGame() {
     emit('new-game', {
         humanPlayer: humanPlayer.value,
         firstPlayer: firstPlayer.value,
+        simulations: simulations.value,
     })
 }
 </script>
@@ -44,6 +46,16 @@ function startNewGame() {
             <select v-model="firstPlayer" :disabled="loading">
                 <option value="human">Manusia mulai</option>
                 <option value="ai">AI mulai</option>
+            </select>
+        </label>
+
+        <label>
+            Simulasi Neural MCTS
+            <select v-model.number="simulations" :disabled="loading">
+                <option :value="32">32 simulasi</option>
+                <option :value="64">64 simulasi</option>
+                <option :value="128">128 simulasi</option>
+                <option :value="256">256 simulasi</option>
             </select>
         </label>
 
