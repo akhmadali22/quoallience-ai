@@ -73,7 +73,7 @@ def main() -> int:
             if row.get("game_id") not in game_ids:
                 raise ValueError(f"{label} sample {i}: unknown game_id")
             value = row.get("value")
-            if not isinstance(value, (int, float)) or not -1 <= value <= 1:
+            if not isinstance(value, (int, float)) or not math.isfinite(float(value)) or not -1 <= value <= 1:
                 raise ValueError(f"{label} sample {i}: value outside [-1, 1]")
             if label == "policy":
                 mask = row.get("policy_mask")
