@@ -136,12 +136,22 @@ def main() -> int:
                     f"(simulations={args.simulations}, "
                     f"active_actions={stats.get('root_active_actions')})"
                 )
+                # MCTS visit probabilities may include pending wall actions
+                # with zero visits. The policy mask intentionally contains only
+                # active root edges, so keep the target distribution inside it.
+                policy_mask = stats.get("root_policy_mask", sorted(visits))
+                policy_mask_set = set(policy_mask)
+                policy_target = {
+                    str(k): float(v)
+                    for k, v in visits.items()
+                    if k in policy_mask_set and v > 0
+                }
                 state = recorder.record_action(
                     action,
                     actor_source="ai",
                     actor_name="Neural AI",
-                    policy_target={str(k): float(v) for k, v in visits.items()},
-                    policy_mask=stats.get("root_policy_mask", sorted(visits)),
+                    policy_target=policy_target,
+                    policy_mask=policy_mask,
                 )
 
         if state.winner in (0, 1):
