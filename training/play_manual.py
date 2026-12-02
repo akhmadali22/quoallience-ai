@@ -7,7 +7,6 @@ from pathlib import Path
 
 from quoridor.engine import GameState, Wall
 from quoridor.neural_ai.encoder import (
-    ACTION_SIZE,
     apply_action_index,
     decode_action,
     encode_action,
@@ -54,8 +53,12 @@ def parse_human_action(raw: str, state: GameState) -> int:
     kind, sx, sy = parts
     x, y = int(sx), int(sy)
     if kind in {"m", "move"}:
+        if not (0 <= x < 9 and 0 <= y < 9):
+            raise ValueError("Pawn coordinates must be between 0 and 8")
         index = encode_action(("move", (x, y)))
     elif kind in {"h", "v"}:
+        if not (0 <= x < 8 and 0 <= y < 8):
+            raise ValueError("Wall coordinates must be between 0 and 7")
         index = encode_action(("wall", Wall(kind.upper(), x, y)))
     else:
         raise ValueError("Action type must be m, h, or v")
