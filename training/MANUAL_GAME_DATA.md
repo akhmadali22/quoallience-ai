@@ -26,6 +26,7 @@ at the point where a legal action has been selected:
 
 ```python
 from training.manual_game_recorder import ManualGameRecorder
+from quoridor.neural_ai.encoder import legal_action_indices
 
 recorder = ManualGameRecorder(
     "data/manual_games/session_001",
@@ -34,7 +35,8 @@ recorder = ManualGameRecorder(
 )
 
 # After the game UI resolves a legal action index:
-recorder.record_action(40, actor_source="human", actor_name="Human")
+action_index = legal_action_indices(recorder.state)[0]
+recorder.record_action(action_index, actor_source="human", actor_name="Human")
 
 # For an AI action, record its actual search distribution when available:
 # recorder.record_action(
