@@ -1034,3 +1034,13 @@ or move selection. Each search still selects the action with the highest raw
 visit count after the same fixed budget. The result is a fixed-budget MCTS
 diagnostic, not minimax proof. No experiment is executed by this script's
 GitHub commit; run it locally with the exact checkpoint and source files above.
+
+
+## Manual game data collection
+
+For direct human-vs-AI or human-vs-human games, see
+[`MANUAL_GAME_DATA.md`](MANUAL_GAME_DATA.md). The UI-independent recorder
+persists in-progress games, then converts finalized games into separate
+value-only and policy-target JSONL files. Value-only validation splits by
+`game_id` when available; human policy actions are imitation labels, not
+verified optimal actions.
