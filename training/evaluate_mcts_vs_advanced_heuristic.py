@@ -93,6 +93,7 @@ def play_game(
     heuristic_time_limit: float,
     heuristic_max_depth: int,
     progressive_widening: bool,
+    avoid_recent_state_repetition: bool = False,
 ) -> dict:
     rng = random.Random(seed)
     mcts = MCTS(
@@ -104,6 +105,7 @@ def play_game(
         repetition_penalty=0.0,
         pawn_progress_bonus=0.0,
         progressive_widening=progressive_widening,
+        avoid_recent_state_repetition=avoid_recent_state_repetition,
         wall_distance_weight=0.0,
         wall_route_weight=0.0,
         randomize_selection_ties=False,
@@ -220,6 +222,11 @@ def main() -> int:
         action="store_true",
         help="Enable the production progressive-widening configuration.",
     )
+    parser.add_argument(
+        "--avoid-recent-state-repetition",
+        action="store_true",
+        help="Block root actions that repeat a state from the recent repetition window.",
+    )
     parser.add_argument("--pairs", type=int, default=4)
     parser.add_argument("--seed", type=int, default=20261119)
     parser.add_argument("--max-plies", type=int, default=200)
@@ -258,6 +265,7 @@ def main() -> int:
                 heuristic_time_limit=args.heuristic_time_limit,
                 heuristic_max_depth=args.heuristic_max_depth,
                 progressive_widening=args.progressive_widening,
+                avoid_recent_state_repetition=args.avoid_recent_state_repetition,
             )
             games.append(game)
             pair_games.append(game)
@@ -297,6 +305,7 @@ def main() -> int:
             "temperature": 0.0,
             "root_noise": False,
             "progressive_widening": args.progressive_widening,
+            "avoid_recent_state_repetition": args.avoid_recent_state_repetition,
             "category_exploration": 0.0,
             "repetition_penalty": 0.0,
             "pawn_progress_bonus": 0.0,
@@ -315,7 +324,7 @@ def main() -> int:
         ),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2) + "", encoding="utf-8")
+    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Report: {args.output}")
     print(json.dumps(report["overall"], indent=2))
     return 0
